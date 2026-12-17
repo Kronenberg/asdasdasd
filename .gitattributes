@@ -1,0 +1,36 @@
+# Normalize line endings for text files
+* text=auto
+
+# Code
+*.cs text diff=csharp
+*.shader text
+*.hlsl text
+*.json text
+*.md text
+
+# Unity YAML assets: keep as text, avoid line-ending churn
+*.unity text eol=lf -merge
+*.prefab text eol=lf -merge
+*.asset text eol=lf -merge
+*.meta text eol=lf
+*.mat text eol=lf
+*.anim text eol=lf
+*.controller text eol=lf
+*.inputactions text eol=lf
+*.scenetemplate text eol=lf
+
+# Binary art / audio
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.psd binary
+*.psb binary
+*.aseprite binary
+*.ase binary
+*.tga binary
+*.wav binary
+*.mp3 binary
+*.ogg binary
+*.ttf binary
+*.otf binary
+*.fbx binary
