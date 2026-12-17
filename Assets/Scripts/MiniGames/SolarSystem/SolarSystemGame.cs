@@ -28,19 +28,21 @@ namespace Axiom.MiniGames.SolarSystem
                 new Color(0.25f, 0.68f, 0.5f), () => new FindPlanetMode(hub, Back).Start());
             AddModeButton(s, 2, "Space Quiz", "Answer fun questions about space",
                 new Color(0.62f, 0.38f, 0.85f), () => new SpaceQuizMode(hub, Back).Start());
+            AddModeButton(s, 3, "Space Mission", "Pack, launch and fly to a planet!",
+                new Color(0.9f, 0.35f, 0.45f), () => new SpaceMissionMode(hub, Back).Start());
         }
 
         static void AddModeButton(RectTransform s, int index, string title, string subtitle, Color color, Action onClick)
         {
-            var b = UIKit.CreateButton(s, title, color, onClick, 50);
+            var b = UIKit.CreateButton(s, title, color, onClick, 46);
             var rt = (RectTransform)b.transform;
-            rt.At(new Vector2(450, 180 - index * 210), new Vector2(720, 180));
+            rt.At(new Vector2(450, 255 - index * 175), new Vector2(720, 150));
             Tween.MoveFrom(rt, new Vector2(900, 0), 0.6f, 0.2f + index * 0.1f);
 
             var t = b.GetComponentInChildren<Text>();
-            t.rectTransform.Anchor(new Vector2(0.5f, 0.5f), new Vector2(0, 30), new Vector2(680, 70));
-            var sub = UIKit.CreateLabel(b.transform, subtitle, 30, new Color(1, 1, 1, 0.85f));
-            sub.rectTransform.At(new Vector2(0, -40), new Vector2(680, 50));
+            t.rectTransform.Anchor(new Vector2(0.5f, 0.5f), new Vector2(0, 24), new Vector2(680, 60));
+            var sub = UIKit.CreateLabel(b.transform, subtitle, 28, new Color(1, 1, 1, 0.85f));
+            sub.rectTransform.At(new Vector2(0, -34), new Vector2(680, 44));
         }
     }
 

@@ -1,6 +1,6 @@
 # Список ассетов и промпты (стиль: уютный пиксель-арт)
 
-Всего **45 картинок**: 9 для «Solar System» и 36 для «Earth's Treasures».
+Всего **55 картинок**: 19 для «Solar System» (из них 10 для Space Mission) и 36 для «Earth's Treasures».
 Фоны и элементы интерфейса (кнопки, панели, искры) я делаю в коде, генерировать их не нужно.
 
 ## Как генерировать
@@ -157,6 +157,25 @@ white salt crystals on the bottom of a dried pool, small scene icon, cozy lo-fi 
 a small yellow tractor collecting a pile of white salt, small scene icon, cozy lo-fi pixel art, soft pastel palette, chunky pixels, gentle dithering, dark outline, centered, plain flat white background, no text
 a package of table salt, small scene icon, cozy lo-fi pixel art, soft pastel palette, chunky pixels, gentle dithering, dark outline, centered, plain flat white background, no text
 ```
+
+---
+
+## 3. Space Mission: 10 картинок → `Assets/Resources/Items/`
+
+| id | Что нарисовать |
+|---|---|
+| `oxygen` | голубой баллон с кислородом |
+| `water` | пакет или бутылка воды для космоса |
+| `spacefood` | пакет космической еды |
+| `spacesuit` | белый скафандр со шлемом |
+| `umbrella` | красный зонтик |
+| `kite` | розовый воздушный змей |
+| `fishingrod` | удочка |
+| `flipflops` | жёлтые шлёпанцы |
+| `asteroid` | серый бугристый астероид с кратерами |
+| `rocket` | бело-красная ракета, **нос смотрит вправо**, генерировать в **2:1** |
+
+Промпт строится так же, как для остальных предметов: описание предмета + хвост стиля из [Design/StyleGuide.md](Design/StyleGuide.md).
 
 ---
 
