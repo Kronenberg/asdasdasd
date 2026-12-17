@@ -14,31 +14,47 @@ namespace Axiom.Core
     [AutoStaticsCleanup] // cached sprites are rebuilt on every Play
     public static partial class UIKit
     {
-        public static readonly Color Background = new Color(0.04f, 0.05f, 0.13f);
-        public static readonly Color Panel = new Color(0.13f, 0.16f, 0.34f, 0.96f);
-        public static readonly Color ButtonColor = new Color(0.22f, 0.32f, 0.75f);
-        public static readonly Color Accent = new Color(1f, 0.78f, 0.22f);
-        public static readonly Color Good = new Color(0.32f, 0.86f, 0.45f);
-        public static readonly Color Bad = new Color(0.96f, 0.38f, 0.38f);
-        public static readonly Color TextMain = Color.white;
-        public static readonly Color TextDim = new Color(0.75f, 0.8f, 0.95f);
+        // "Cozy Dusk Pixel" palette (Design/StyleGuide.md)
+        public static readonly Color Background = new Color(0.17f, 0.17f, 0.36f);
+        public static readonly Color Panel = new Color(0.31f, 0.27f, 0.53f, 0.97f);
+        public static readonly Color ButtonColor = new Color(0.45f, 0.5f, 0.86f);
+        public static readonly Color Accent = new Color(0.98f, 0.83f, 0.45f);
+        public static readonly Color Good = new Color(0.42f, 0.8f, 0.55f);
+        public static readonly Color Bad = new Color(0.94f, 0.47f, 0.5f);
+        public static readonly Color TextMain = new Color(0.99f, 0.96f, 0.88f);
+        public static readonly Color TextDim = new Color(0.82f, 0.78f, 0.96f);
+
+        /// <summary>Each texel of the pixel panel sprite is drawn this many reference pixels wide.</summary>
+        const float PanelPixelSize = 5f;
 
         static Font font;
         static Sprite rounded, circle, ring, star;
 
+        /// <summary>The first font found in Assets/Resources/Fonts (e.g. Pixelify Sans), else the built-in one.</summary>
         public static Font Font
         {
             get
             {
-                if (font == null) font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                if (font != null) return font;
+                var fonts = Resources.LoadAll<Font>("Fonts");
+                font = fonts.Length > 0 ? fonts[0] : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
                 return font;
             }
         }
 
-        public static Sprite Rounded => rounded != null ? rounded : (rounded = MakeRounded(64, 24));
-        public static Sprite Circle => circle != null ? circle : (circle = MakeCircle(128, 0f));
-        public static Sprite Ring => ring != null ? ring : (ring = MakeCircle(128, 0.9f));
-        public static Sprite Star => star != null ? star : (star = MakeStar(128));
+        /// <summary>Pixel panel: rounded corners, ink outline, darker bottom edge and a top highlight. Tint with Image.color.</summary>
+        public static Sprite Rounded => rounded != null ? rounded : (rounded = MakePixelPanel());
+        public static Sprite Circle => circle != null ? circle : (circle = MakePixelCircle(24, 0));
+        public static Sprite Ring => ring != null ? ring : (ring = MakePixelCircle(32, 2));
+        public static Sprite Star => star != null ? star : (star = MakePixelStar(26));
+
+        /// <summary>Softens saturated colours into the pastel palette.</summary>
+        public static Color Pastel(Color c)
+        {
+            var p = Color.Lerp(c, new Color(1f, 0.94f, 0.88f), 0.2f);
+            p.a = c.a;
+            return p;
+        }
 
         // ---------- layout ----------
 
@@ -85,6 +101,7 @@ namespace Axiom.Core
             img.color = color;
             img.raycastTarget = false;
             if (sprite != null && sprite.border != Vector4.zero) img.type = Image.Type.Sliced;
+            if (sprite != null && sprite == rounded) img.pixelsPerUnitMultiplier = 1f / PanelPixelSize;
             return img;
         }
 
@@ -102,12 +119,27 @@ namespace Axiom.Core
             t.horizontalOverflow = HorizontalWrapMode.Wrap;
             t.verticalOverflow = VerticalWrapMode.Overflow;
             t.raycastTarget = false;
+
+            // titles: cream with a thick ink outline; body text: a soft ink drop shadow
+            if (style == FontStyle.Bold)
+            {
+                var o = rt.gameObject.AddComponent<Outline>();
+                float d = Mathf.Clamp(size / 16f, 2f, 5f);
+                o.effectColor = new Color(0.16f, 0.14f, 0.31f, 0.95f);
+                o.effectDistance = new Vector2(d, -d);
+            }
+            else
+            {
+                var s = rt.gameObject.AddComponent<Shadow>();
+                s.effectColor = new Color(0.16f, 0.14f, 0.31f, 0.6f);
+                s.effectDistance = new Vector2(0f, -2f);
+            }
             return t;
         }
 
         public static Button CreateButton(Transform parent, string label, Color color, Action onClick, int fontSize = 40)
         {
-            var img = CreateImage(parent, "Button", Rounded, color);
+            var img = CreateImage(parent, "Button", Rounded, Pastel(color));
             img.raycastTarget = true;
             var btn = img.gameObject.AddComponent<Button>();
             btn.targetGraphic = img;
@@ -143,7 +175,7 @@ namespace Axiom.Core
         public static void ShowResult(RectTransform screen, string title, string message, int stars,
             Action onReplay, Action onMenu)
         {
-            var dim = CreateImage(screen, "ResultOverlay", null, new Color(0, 0, 0, 0.65f));
+            var dim = CreateImage(screen, "ResultOverlay", null, new Color(0.08f, 0.07f, 0.18f, 0.7f));
             dim.raycastTarget = true; // block clicks on the game behind
             dim.rectTransform.Stretch();
             var group = dim.gameObject.AddComponent<CanvasGroup>();
@@ -200,60 +232,56 @@ namespace Axiom.Core
 
         // ---------- procedural sprites ----------
 
-        static Texture2D NewTexture(int w, int h)
+        /// <summary>16x16 nine-slice pixel panel: ink outline, stepped corners, darker bottom bevel, top highlight.</summary>
+        static Sprite MakePixelPanel()
         {
-            var tex = new Texture2D(w, h, TextureFormat.RGBA32, false);
-            tex.wrapMode = TextureWrapMode.Clamp;
-            tex.filterMode = FilterMode.Bilinear;
-            return tex;
-        }
-
-        static Sprite MakeRounded(int size, int radius)
-        {
-            var tex = NewTexture(size, size);
-            var px = new Color32[size * size];
-            for (int y = 0; y < size; y++)
-            for (int x = 0; x < size; x++)
+            const int s = 16;
+            var px = new Color[s * s];
+            var ink = PixelArt.Ink;
+            for (int y = 0; y < s; y++)
+            for (int x = 0; x < s; x++)
             {
-                float cx = Mathf.Clamp(x + 0.5f, radius, size - radius);
-                float cy = Mathf.Clamp(y + 0.5f, radius, size - radius);
+                float cx = Mathf.Clamp(x + 0.5f, 3.5f, s - 3.5f);
+                float cy = Mathf.Clamp(y + 0.5f, 3.5f, s - 3.5f);
                 float d = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(cx, cy));
-                float a = Mathf.Clamp01(radius - d + 0.5f);
-                px[y * size + x] = new Color(1, 1, 1, a);
+                if (d > 3.6f) continue;
+
+                Color c;
+                if (d > 2.6f || x == 0 || y == 0 || x == s - 1 || y == s - 1) c = ink;
+                else if (y <= 2) c = new Color(0.74f, 0.74f, 0.8f);  // bottom bevel
+                else if (y == s - 2) c = Color.white;                 // top highlight
+                else c = new Color(0.93f, 0.93f, 0.93f);
+                px[y * s + x] = c;
             }
-            tex.SetPixels32(px);
+            var tex = PixelArt.NewTexture(s, s);
+            tex.SetPixels(px);
             tex.Apply();
-            return Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f, 0,
-                SpriteMeshType.FullRect, new Vector4(radius, radius, radius, radius));
+            return Sprite.Create(tex, new Rect(0, 0, s, s), new Vector2(0.5f, 0.5f), 100f, 0,
+                SpriteMeshType.FullRect, new Vector4(5, 5, 5, 5));
         }
 
-        /// <summary>Filled circle, or a ring when innerFraction &gt; 0.</summary>
-        static Sprite MakeCircle(int size, float innerFraction)
+        /// <summary>Hard-edged pixel circle, or a ring of the given thickness in pixels.</summary>
+        static Sprite MakePixelCircle(int size, int ringThickness)
         {
-            var tex = NewTexture(size, size);
-            var px = new Color32[size * size];
-            float r = size * 0.5f - 1f;
-            float inner = r * innerFraction;
+            var px = new Color[size * size];
+            float r = size * 0.5f - 0.5f;
             var c = new Vector2(size * 0.5f, size * 0.5f);
             for (int y = 0; y < size; y++)
             for (int x = 0; x < size; x++)
             {
                 float d = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), c);
-                float a = Mathf.Clamp01(r - d + 0.5f);
-                if (innerFraction > 0f) a *= Mathf.Clamp01(d - inner + 0.5f);
-                px[y * size + x] = new Color(1, 1, 1, a);
+                bool inside = d <= r && (ringThickness <= 0 || d > r - ringThickness);
+                if (inside) px[y * size + x] = Color.white;
             }
-            tex.SetPixels32(px);
-            tex.Apply();
-            return Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f));
+            return PixelArt.ToSprite(px, size, size);
         }
 
-        static Sprite MakeStar(int size)
+        /// <summary>Five-pointed pixel star with an ink outline.</summary>
+        static Sprite MakePixelStar(int size)
         {
-            var tex = NewTexture(size, size);
             var pts = new List<Vector2>();
-            var c = new Vector2(size * 0.5f, size * 0.5f);
-            float outer = size * 0.48f, inner = outer * 0.45f;
+            var c = new Vector2(size * 0.5f, size * 0.5f - 0.5f);
+            float outer = size * 0.46f, inner = outer * 0.47f;
             for (int i = 0; i < 10; i++)
             {
                 float ang = Mathf.PI / 2f + i * Mathf.PI / 5f;
@@ -261,20 +289,16 @@ namespace Axiom.Core
                 pts.Add(c + new Vector2(Mathf.Cos(ang), Mathf.Sin(ang)) * rad);
             }
 
-            var px = new Color32[size * size];
-            const int ss = 3; // supersampling for smooth edges
+            var px = new Color[size * size];
             for (int y = 0; y < size; y++)
             for (int x = 0; x < size; x++)
             {
-                int hits = 0;
-                for (int sy = 0; sy < ss; sy++)
-                for (int sx = 0; sx < ss; sx++)
-                    if (InPolygon(new Vector2(x + (sx + 0.5f) / ss, y + (sy + 0.5f) / ss), pts)) hits++;
-                px[y * size + x] = new Color(1, 1, 1, hits / (float)(ss * ss));
+                if (!InPolygon(new Vector2(x + 0.5f, y + 0.5f), pts)) continue;
+                // lighter upper-left half gives the star a little volume
+                px[y * size + x] = (x + (size - y)) < size ? Color.white : new Color(0.86f, 0.86f, 0.86f);
             }
-            tex.SetPixels32(px);
-            tex.Apply();
-            return Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f));
+            PixelArt.AddOutline(px, size, size, PixelArt.Ink);
+            return PixelArt.ToSprite(px, size, size);
         }
 
         static bool InPolygon(Vector2 p, List<Vector2> poly)

@@ -31,9 +31,6 @@ namespace Axiom.MiniGames.EarthResources
 
         static Sprite Generate(Item item)
         {
-            var tex = new Texture2D(Size, Size, TextureFormat.RGBA32, false);
-            tex.wrapMode = TextureWrapMode.Clamp;
-            tex.filterMode = FilterMode.Bilinear;
             var px = new Color[Size * Size];
             float seed = Hash(item.Id.Length, item.Id[0]) * 100f;
 
@@ -67,9 +64,8 @@ namespace Axiom.MiniGames.EarthResources
                 px[y * Size + x] = c;
             }
 
-            tex.SetPixels(px);
-            tex.Apply();
-            return Sprite.Create(tex, new Rect(0, 0, Size, Size), new Vector2(0.5f, 0.5f));
+            // smooth picture -> chunky pixel art with an ink outline (Cozy Dusk Pixel look)
+            return Axiom.Core.PixelArt.Pixelate(px, Size, Size, 40);
         }
 
         /// <summary>Coverage (0..1, antialiased) and how far from the rim we are (edge, 0 at rim).</summary>

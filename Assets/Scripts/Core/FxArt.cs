@@ -10,7 +10,7 @@ namespace Axiom.Core
         static Sprite glow, sparkle, streak, thinRing, rays;
 
         public static Sprite Glow => glow != null ? glow : (glow = MakeGlow(128));
-        public static Sprite Sparkle => sparkle != null ? sparkle : (sparkle = MakeSparkle(96));
+        public static Sprite Sparkle => sparkle != null ? sparkle : (sparkle = MakePixelSparkle());
         public static Sprite Streak => streak != null ? streak : (streak = MakeStreak(256, 24));
         public static Sprite ThinRing => thinRing != null ? thinRing : (thinRing = MakeRing(512, 0.985f));
         public static Sprite Rays => rays != null ? rays : (rays = MakeRays(256, 14));
@@ -43,6 +43,24 @@ namespace Axiom.Core
                 px[y * size + x] = new Color(1, 1, 1, a * a * a);
             }
             return Finish(tex, px);
+        }
+
+        /// <summary>Four-pointed pixel twinkle (11x11) with a bright core, like the sparkles in the style references.</summary>
+        static Sprite MakePixelSparkle()
+        {
+            const int s = 11, c = 5;
+            var px = new Color[s * s];
+            for (int i = 0; i < s; i++)
+            {
+                int d = Mathf.Abs(i - c);
+                var arm = new Color(1, 1, 1, d <= 2 ? 1f : 0.75f);
+                px[c * s + i] = arm;
+                px[i * s + c] = arm;
+            }
+            for (int y = c - 1; y <= c + 1; y++)
+            for (int x = c - 1; x <= c + 1; x++)
+                px[y * s + x] = Color.white;
+            return PixelArt.ToSprite(px, s, s);
         }
 
         /// <summary>Four-pointed twinkle star with a soft core.</summary>

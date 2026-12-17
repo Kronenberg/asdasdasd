@@ -63,10 +63,12 @@ namespace Axiom.MiniGames.SolarSystem
                 }
                 px[y * size + x] = c;
             }
-            tex.SetPixels(px);
-            tex.Apply();
-            return Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f));
+            Object.Destroy(tex);
+            return Axiom.Core.PixelArt.Pixelate(px, size, size, PixelHeight);
         }
+
+        /// <summary>Procedural planets are drawn smooth, then downscaled to this many pixels high (Cozy Dusk Pixel look).</summary>
+        const int PixelHeight = 44;
 
         static Sprite Generate(PlanetInfo p)
         {
@@ -123,9 +125,8 @@ namespace Axiom.MiniGames.SolarSystem
                 px[y * w + x] = col;
             }
 
-            tex.SetPixels(px);
-            tex.Apply();
-            return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f));
+            Object.Destroy(tex);
+            return Axiom.Core.PixelArt.Pixelate(px, w, h, PixelHeight);
         }
 
         static Color Surface(PlanetInfo p, float nx, float ny, float seed)

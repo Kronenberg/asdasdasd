@@ -271,6 +271,7 @@ namespace Axiom.MiniGames.SolarSystem
         void Launch()
         {
             screen = hub.NewScreen("SpaceFlight", true);
+            hub.SetScenery(false); // deep space: no landscape while flying
             status = UIKit.CreateHeader(screen, "Space Mission", back);
             status.text = "Step 3 / 3";
 

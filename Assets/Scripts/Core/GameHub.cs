@@ -15,6 +15,7 @@ namespace Axiom.Core
     {
         RectTransform screens;
         RectTransform current;
+        CanvasGroup landscape;
         readonly List<MiniGame> games = new List<MiniGame>();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -60,6 +61,7 @@ namespace Axiom.Core
             Tween.Fade(group, 1f, 0.35f, warp ? 0.12f : 0.05f);
             Tween.ScaleFromTo(current, warp ? 0.85f : 0.96f, 1f, 0.45f, warp ? 0.12f : 0.05f, false);
             if (warp) Fx.Warp();
+            if (landscape != null && landscape.alpha < 1f) SetScenery(true);
             return current;
         }
 
@@ -116,9 +118,11 @@ namespace Axiom.Core
 
             var bg = UIKit.CreateImage(canvasGo.transform, "Background", null, UIKit.Background);
             bg.rectTransform.Stretch();
-            BuildNebula(bg.rectTransform);
-            BuildStars(bg.rectTransform, 160);
+            Scenery.BuildSky(bg.rectTransform);
             var backFx = UIKit.CreateRect("BackFx", canvasGo.transform).Stretch();
+
+            var land = Scenery.BuildLandscape(UIKit.CreateRect("Scenery", canvasGo.transform).Stretch());
+            landscape = land.gameObject.AddComponent<CanvasGroup>();
 
             screens = UIKit.CreateRect("Screens", canvasGo.transform).Stretch();
 
@@ -127,43 +131,11 @@ namespace Axiom.Core
             backFx.gameObject.AddComponent<CometSpawner>();
         }
 
-        /// <summary>Big, very soft coloured clouds that drift slowly behind the stars.</summary>
-        static void BuildNebula(RectTransform parent)
+        /// <summary>Shows or hides the landscape strip (hidden while flying through space). New screens show it again.</summary>
+        public void SetScenery(bool visible)
         {
-            var clouds = new[]
-            {
-                (pos: new Vector2(-620, 260), size: 1300f, color: new Color(0.45f, 0.25f, 0.85f, 0.22f)),
-                (pos: new Vector2(700, -280), size: 1500f, color: new Color(0.15f, 0.45f, 0.9f, 0.2f)),
-                (pos: new Vector2(250, 380), size: 900f, color: new Color(0.9f, 0.3f, 0.6f, 0.12f)),
-                (pos: new Vector2(-500, -380), size: 1000f, color: new Color(0.1f, 0.7f, 0.75f, 0.12f)),
-            };
-            foreach (var c in clouds)
-            {
-                var img = UIKit.CreateImage(parent, "Nebula", FxArt.Glow, c.color);
-                img.rectTransform.At(c.pos, new Vector2(c.size * 1.3f, c.size));
-                var bob = img.gameObject.AddComponent<Bob>();
-                bob.Amplitude = new Vector2(90f, 60f);
-                bob.Speed = 0.12f;
-                var breathe = img.gameObject.AddComponent<Breathe>();
-                breathe.Speed = 0.25f;
-                breathe.ScaleAmount = 0.08f;
-                breathe.AlphaAmount = 0.4f;
-            }
-        }
-
-        static void BuildStars(RectTransform parent, int count)
-        {
-            for (int i = 0; i < count; i++)
-            {
-                float size = Random.Range(2f, 6f);
-                var star = UIKit.CreateImage(parent, "Star", UIKit.Circle, Color.white);
-                var rt = star.rectTransform;
-                var anchor = new Vector2(Random.value, Random.value);
-                rt.Anchor(anchor, Vector2.zero, new Vector2(size, size));
-
-                var tw = star.gameObject.AddComponent<Twinkle>();
-                tw.Init(star, Random.Range(0.3f, 0.9f), Random.Range(0.5f, 2f));
-            }
+            if (landscape == null) return;
+            Tween.Fade(landscape, visible ? 1f : 0f, 0.5f);
         }
 
         static void EnsureEventSystem()
