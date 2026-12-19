@@ -1,0 +1,178 @@
+{
+  "width": 5300,
+  "stops": [
+    {
+      "id": "earth",
+      "title": {
+        "en": "Earth and Moon",
+        "he": "כדור הארץ והירח"
+      },
+      "x": 1000,
+      "y": 20,
+      "top": "#7BC86A",
+      "levels": [
+        {
+          "mode": "find"
+        },
+        {
+          "mode": "order"
+        },
+        {
+          "mode": "quiz"
+        },
+        {
+          "mode": "mission"
+        }
+      ]
+    },
+    {
+      "id": "mars",
+      "title": {
+        "en": "Mars",
+        "he": "מאדים"
+      },
+      "x": 1700,
+      "y": -160,
+      "top": "#D9785A",
+      "levels": [
+        {
+          "mode": ""
+        },
+        {
+          "mode": ""
+        },
+        {
+          "mode": ""
+        },
+        {
+          "mode": ""
+        }
+      ]
+    },
+    {
+      "id": "asteroids",
+      "title": {
+        "en": "Asteroid Belt",
+        "he": "חגורת האסטרואידים"
+      },
+      "x": 2400,
+      "y": 10,
+      "top": "#A9A3C4",
+      "levels": [
+        {
+          "mode": ""
+        },
+        {
+          "mode": ""
+        },
+        {
+          "mode": ""
+        },
+        {
+          "mode": ""
+        }
+      ]
+    },
+    {
+      "id": "jupiter",
+      "title": {
+        "en": "Jupiter",
+        "he": "צדק"
+      },
+      "x": 3100,
+      "y": -160,
+      "top": "#BFE3F5",
+      "levels": [
+        {
+          "mode": ""
+        },
+        {
+          "mode": ""
+        },
+        {
+          "mode": ""
+        },
+        {
+          "mode": ""
+        }
+      ]
+    },
+    {
+      "id": "saturn",
+      "title": {
+        "en": "Saturn",
+        "he": "שבתאי"
+      },
+      "x": 3800,
+      "y": 20,
+      "top": "#E8C98A",
+      "levels": [
+        {
+          "mode": ""
+        },
+        {
+          "mode": ""
+        },
+        {
+          "mode": ""
+        },
+        {
+          "mode": ""
+        }
+      ]
+    },
+    {
+      "id": "galaxy",
+      "title": {
+        "en": "The Galaxy",
+        "he": "הגלקסיה"
+      },
+      "x": 4500,
+      "y": -120,
+      "top": "#B79BF0",
+      "levels": [
+        {
+          "mode": ""
+        },
+        {
+          "mode": ""
+        },
+        {
+          "mode": ""
+        },
+        {
+          "mode": ""
+        }
+      ]
+    }
+  ],
+  "final": {
+    "mode": ""
+  },
+  "tiers": [
+    {
+      "title": {
+        "en": "Cadet",
+        "he": "צוער"
+      },
+      "color": "#7BD88F",
+      "from": 0
+    },
+    {
+      "title": {
+        "en": "Explorer",
+        "he": "חוקר"
+      },
+      "color": "#F5C15A",
+      "from": 8
+    },
+    {
+      "title": {
+        "en": "Astronaut",
+        "he": "אסטרונאוט"
+      },
+      "color": "#F27A8A",
+      "from": 16
+    }
+  ]
+}

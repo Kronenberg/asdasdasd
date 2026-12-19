@@ -32,14 +32,14 @@ namespace Axiom.MiniGames.SolarSystem
 
         public void Start()
         {
-            screen = hub.NewScreen("FindPlanet", true);
+            screen = hub.NewScreen("FindPlanet", true, "BackgroundFind");
             views.Clear();
             found.Clear();
             round = 0;
             score = 0;
             busy = true; // until the planets have flown in
 
-            status = UIKit.CreateHeader(screen, "Find the Planet", back);
+            status = UIKit.CreateHeader(screen, Loc.T("solar.find.title"), back);
 
             var promptGlow = UIKit.CreateImage(screen, "PromptGlow", FxArt.Glow, new Color(1f, 0.75f, 0.2f, 0.25f));
             promptGlow.rectTransform.Anchor(new Vector2(0.5f, 1f), new Vector2(0, -170), new Vector2(900, 200));
@@ -49,6 +49,7 @@ namespace Axiom.MiniGames.SolarSystem
             prompt.rectTransform.Anchor(new Vector2(0.5f, 1f), new Vector2(0, -170), new Vector2(1400, 90));
 
             feedback = UIKit.CreateLabel(screen, "", 36, UIKit.TextMain, TextAnchor.MiddleCenter, FontStyle.Bold);
+            UIKit.MakePill(feedback);
             feedback.rectTransform.Anchor(new Vector2(0.5f, 0f), new Vector2(0, 180), new Vector2(1600, 120));
 
             var board = UIKit.CreateRect("Board", screen).Stretch();
@@ -88,7 +89,7 @@ namespace Axiom.MiniGames.SolarSystem
             target = rounds[round];
             firstTry = true;
             busy = false;
-            prompt.text = $"Find {target.Name}!";
+            prompt.text = Loc.T("find.prompt", target.Name);
             feedback.text = "";
             status.text = $"{round + 1} / {rounds.Count}";
             Tween.ScaleFromTo(prompt.transform, 0.3f, 1f, 0.5f);
@@ -112,11 +113,12 @@ namespace Axiom.MiniGames.SolarSystem
                 Tween.Pop(view.Root, 1.4f, 0.5f);
                 view.Halo.color = new Color(UIKit.Good.r, UIKit.Good.g, UIKit.Good.b, 0.6f);
 
+                Sfx.Correct();
                 Fx.Shockwave(pos, p.Base, 320f);
                 Fx.Sparkles(pos, UIKit.Accent, 26, 520f);
                 if (firstTry) Fx.ConfettiBurst(pos, 25);
 
-                SetFeedback($"You found {p.Name}! {p.Fact}", UIKit.Good);
+                SetFeedback(Loc.T("find.correct", p.Name, p.Fact), UIKit.Good);
                 round++;
                 Tween.Delay(screen, 2.4f, NextRound);
             }
@@ -124,8 +126,9 @@ namespace Axiom.MiniGames.SolarSystem
             {
                 firstTry = false;
                 Tween.Shake(view.Root, 0.4f, 22f);
+                Sfx.Wrong();
                 Fx.Puff(pos, UIKit.Bad, 6);
-                SetFeedback($"That's {p.Name}. Hint: {target.Hint}", UIKit.Bad);
+                SetFeedback(Loc.T("find.wrong", p.Name, target.Hint), UIKit.Bad);
 
                 if (!found.Contains(p))
                 {
@@ -152,8 +155,7 @@ namespace Axiom.MiniGames.SolarSystem
         {
             int mistakes = rounds.Count - score;
             int stars = SolarBoard.StarsFor(mistakes, 0, 2);
-            UIKit.ShowResult(screen, "Great exploring!",
-                $"You found all {rounds.Count} planets!\nFound on the first try: {score} out of {rounds.Count}",
+            UIKit.ShowResult(screen, Loc.T("find.resultTitle"), Loc.T("find.resultText", rounds.Count, score),
                 stars, Start, back);
         }
     }

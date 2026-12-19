@@ -25,7 +25,7 @@ namespace Axiom.Core
         public static readonly Color TextDim = new Color(0.82f, 0.78f, 0.96f);
 
         /// <summary>Each texel of the pixel panel sprite is drawn this many reference pixels wide.</summary>
-        const float PanelPixelSize = 5f;
+        const float PanelPixelSize = 3f; // screen pixels per panel texel: finer corners and outline
 
         static Font font;
         static Sprite rounded, circle, ring, star;
@@ -37,10 +37,14 @@ namespace Axiom.Core
             {
                 if (font != null) return font;
                 var fonts = Resources.LoadAll<Font>("Fonts");
-                font = fonts.Length > 0 ? fonts[0] : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                customFont = fonts.Length > 0;
+                font = customFont ? fonts[0] : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
                 return font;
             }
         }
+
+        /// <summary>True when a font from Resources/Fonts is used (it is already bold, so no faux bold on top).</summary>
+        static bool customFont;
 
         /// <summary>Pixel panel: rounded corners, ink outline, darker bottom edge and a top highlight. Tint with Image.color.</summary>
         public static Sprite Rounded => rounded != null ? rounded : (rounded = MakePixelPanel());
@@ -113,20 +117,25 @@ namespace Axiom.Core
             t.font = Font;
             t.text = text;
             t.fontSize = size;
-            t.fontStyle = style;
+            t.fontStyle = customFont ? FontStyle.Normal : style;
             t.color = color;
             t.alignment = align;
             t.horizontalOverflow = HorizontalWrapMode.Wrap;
             t.verticalOverflow = VerticalWrapMode.Overflow;
             t.raycastTarget = false;
+            rt.gameObject.AddComponent<RtlText>(); // Hebrew is drawn right to left
 
             // titles: cream with a thick ink outline; body text: a soft ink drop shadow
             if (style == FontStyle.Bold)
             {
                 var o = rt.gameObject.AddComponent<Outline>();
-                float d = Mathf.Clamp(size / 16f, 2f, 5f);
+                float d = size >= 48 ? Mathf.Clamp(size / 16f, 3f, 5f) : 1.5f; // small text: thin outline keeps letters apart
                 o.effectColor = new Color(0.16f, 0.14f, 0.31f, 0.95f);
                 o.effectDistance = new Vector2(d, -d);
+                // chunky drop shadow under the outline, like the titles on the reference screens
+                var drop = rt.gameObject.AddComponent<Shadow>();
+                drop.effectColor = new Color(0.16f, 0.14f, 0.31f, 0.85f);
+                drop.effectDistance = new Vector2(0f, -d * 1.4f);
             }
             else
             {
@@ -151,8 +160,9 @@ namespace Axiom.Core
             if (onClick != null) btn.onClick.AddListener(() => onClick());
             img.gameObject.AddComponent<ButtonFx>();
 
-            var text = CreateLabel(img.transform, label, fontSize, TextMain, TextAnchor.MiddleCenter, FontStyle.Bold);
+            var text = CreateInkLabel(img.transform, label, fontSize); // dark text, no outline: an outline glues the letters
             text.rectTransform.Stretch();
+            text.rectTransform.offsetMin = new Vector2(0f, 8f); // centre above the raised bottom lip
             text.name = "Text";
             return btn;
         }
@@ -160,14 +170,39 @@ namespace Axiom.Core
         /// <summary>Back button, centred title and a status label (top-right) that the caller can update.</summary>
         public static Text CreateHeader(RectTransform screen, string title, Action onBack)
         {
-            var back = CreateButton(screen, "< Back", Panel, onBack, 36);
-            ((RectTransform)back.transform).Anchor(new Vector2(0f, 1f), new Vector2(130, -70), new Vector2(200, 86));
+            // lavender "Back" chip with a pixel arrow
+            var back = CreateInkButton(screen, Loc.T("ui.back"), Lavender, onBack, 38);
+            var backRt = (RectTransform)back.transform;
+            // Hebrew reads right to left: Back moves to the top right, the counter to the top left
+            bool rtl = Loc.Rtl;
+            float dir = rtl ? -1f : 1f;
+            backRt.Anchor(new Vector2(rtl ? 1f : 0f, 1f), new Vector2(140 * dir, -70), new Vector2(210, 84));
+            var backText = back.transform.Find("Text") as RectTransform;
+            if (rtl) backText.offsetMax = new Vector2(-52f, 0f);
+            else backText.offsetMin = new Vector2(52f, 0f);
+            var arrow = CreateImage(backRt, "Arrow", ArrowIcon, Color.white);
+            arrow.rectTransform.Anchor(new Vector2(rtl ? 1f : 0f, 0.5f), new Vector2(46 * dir, 3), new Vector2(40, 28));
+            if (rtl) arrow.rectTransform.localScale = new Vector3(-1f, 1f, 1f); // the arrow points right
 
-            var t = CreateLabel(screen, title, 58, TextMain, TextAnchor.MiddleCenter, FontStyle.Bold);
-            t.rectTransform.Anchor(new Vector2(0.5f, 1f), new Vector2(0, -70), new Vector2(1000, 90));
+            var t = CreateLabel(screen, title, 72, TextMain, TextAnchor.MiddleCenter, FontStyle.Bold);
+            t.rectTransform.Anchor(new Vector2(0.5f, 1f), new Vector2(0, -72), new Vector2(1000, 100));
 
-            var status = CreateLabel(screen, "", 40, Accent, TextAnchor.MiddleRight, FontStyle.Bold);
-            status.rectTransform.Anchor(new Vector2(1f, 1f), new Vector2(-190, -70), new Vector2(320, 86));
+            // little gold sparkles either side of the title
+            float half = Mathf.Min(t.preferredWidth * 0.5f, 480f) + 46f;
+            foreach (float side in new[] { -1f, 1f })
+            {
+                var sp = CreateImage(screen, "TitleSparkle", SparkleIcon, Color.white);
+                sp.rectTransform.Anchor(new Vector2(0.5f, 1f), new Vector2(side * half, -72), new Vector2(30, 30));
+                sp.gameObject.AddComponent<Breathe>().ScaleAmount = 0.2f;
+            }
+
+            // lavender counter chip (top right); hidden while empty
+            var chip = CreatePanel(screen, "StatusChip", Lavender);
+            chip.rectTransform.Anchor(new Vector2(rtl ? 0f : 1f, 1f), new Vector2(-40 * dir, -70), new Vector2(170, 84));
+            chip.rectTransform.pivot = new Vector2(rtl ? 0f : 1f, 0.5f); // grows towards the middle
+            var status = CreateInkLabel(chip.transform, "", 38);
+            status.rectTransform.Stretch();
+            status.gameObject.AddComponent<ChipFit>();
             return status;
         }
 
@@ -175,6 +210,7 @@ namespace Axiom.Core
         public static void ShowResult(RectTransform screen, string title, string message, int stars,
             Action onReplay, Action onMenu)
         {
+            LevelProgress.Report(stars); // keeps the stars when the game was started from a map level
             var dim = CreateImage(screen, "ResultOverlay", null, new Color(0.08f, 0.07f, 0.18f, 0.7f));
             dim.raycastTarget = true; // block clicks on the game behind
             dim.rectTransform.Stretch();
@@ -209,6 +245,7 @@ namespace Axiom.Core
                 Tween.Delay(s, delay + 0.3f, () =>
                 {
                     var p = Fx.PosOf(star);
+                    Sfx.Play("sfx_star", 1f, 0f);
                     Fx.Sparkles(p, Accent, 16, 380f);
                     Fx.Shockwave(p, Accent, 220f);
                 });
@@ -218,46 +255,67 @@ namespace Axiom.Core
             m.rectTransform.At(new Vector2(0, -20), new Vector2(1100, 240));
             Tween.ScaleFromTo(m.transform, 0.8f, 1f, 0.4f, 0.3f);
 
-            var replay = CreateButton(panel.transform, "Play again", Good, onReplay, 40);
+            var replay = CreateButton(panel.transform, Loc.T("ui.playAgain"), Good, onReplay, 40);
             var replayRt = (RectTransform)replay.transform;
             replayRt.At(new Vector2(-220, -295), new Vector2(380, 100));
             Tween.MoveFrom(replayRt, new Vector2(0, -120), 0.5f, 0.6f);
-            var menu = CreateButton(panel.transform, "Menu", ButtonColor, onMenu, 40);
+            var menu = CreateButton(panel.transform, Loc.T("ui.menu"), ButtonColor, onMenu, 40);
             var menuRt = (RectTransform)menu.transform;
             menuRt.At(new Vector2(220, -295), new Vector2(380, 100));
             Tween.MoveFrom(menuRt, new Vector2(0, -120), 0.5f, 0.7f);
 
+            Sfx.Jingle("jingle_win");
             if (stars >= 3) Tween.Delay(panel, 1.3f, () => Fx.ConfettiRain());
         }
 
         // ---------- procedural sprites ----------
 
         /// <summary>16x16 nine-slice pixel panel: ink outline, stepped corners, darker bottom bevel, top highlight.</summary>
+        /// <summary>
+        /// Nine-slice card/button panel (as on the reference screens): softly rounded pixel corners, a thin ink
+        /// outline, a raised bottom lip (darker band, like a chunky 3D button) and a soft shadow under the card.
+        /// White inside, so the Image colour becomes the card colour.
+        /// </summary>
         static Sprite MakePixelPanel()
         {
-            const int s = 16;
-            var px = new Color[s * s];
+            const int w = 30, h = 32;      // 2 extra rows at the bottom hold the drop shadow
+            const int shadow = 2, lip = 4;
+            const float r = 9f;             // corner radius in texels
+            var px = new Color[w * h];
             var ink = PixelArt.Ink;
-            for (int y = 0; y < s; y++)
-            for (int x = 0; x < s; x++)
-            {
-                float cx = Mathf.Clamp(x + 0.5f, 3.5f, s - 3.5f);
-                float cy = Mathf.Clamp(y + 0.5f, 3.5f, s - 3.5f);
-                float d = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(cx, cy));
-                if (d > 3.6f) continue;
 
-                Color c;
-                if (d > 2.6f || x == 0 || y == 0 || x == s - 1 || y == s - 1) c = ink;
-                else if (y <= 2) c = new Color(0.74f, 0.74f, 0.8f);  // bottom bevel
-                else if (y == s - 2) c = Color.white;                 // top highlight
-                else c = new Color(0.93f, 0.93f, 0.93f);
-                px[y * s + x] = c;
+            for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
+            {
+                float d = CornerDistance(x, y - shadow, w, h - shadow, r);
+                if (d <= r)
+                {
+                    int localY = y - shadow;
+                    Color c;
+                    if (d > r - 1.05f || x == 0 || x == w - 1 || localY == 0 || localY == h - shadow - 1) c = ink;
+                    else if (localY <= lip) c = new Color(0.76f, 0.73f, 0.88f);         // raised bottom lip
+                    else if (localY == lip + 1) c = new Color(0.88f, 0.86f, 0.95f);     // soft edge of the lip
+                    else c = Color.white;
+                    px[y * w + x] = c;
+                    continue;
+                }
+                // soft shadow: the same shape moved down, under the card
+                if (CornerDistance(x, y, w, h - shadow, r) <= r) px[y * w + x] = new Color(ink.r, ink.g, ink.b, 0.35f);
             }
-            var tex = PixelArt.NewTexture(s, s);
+            var tex = PixelArt.NewTexture(w, h);
             tex.SetPixels(px);
             tex.Apply();
-            return Sprite.Create(tex, new Rect(0, 0, s, s), new Vector2(0.5f, 0.5f), 100f, 0,
-                SpriteMeshType.FullRect, new Vector4(5, 5, 5, 5));
+            return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 100f, 0,
+                SpriteMeshType.FullRect, new Vector4(11, 13, 11, 10));
+        }
+
+        /// <summary>Distance from a texel to the nearest point of the rounded rectangle's inner core.</summary>
+        static float CornerDistance(int x, int y, int w, int h, float r)
+        {
+            if (y < 0 || y >= h) return float.MaxValue;
+            float cx = Mathf.Clamp(x + 0.5f, r, w - r);
+            float cy = Mathf.Clamp(y + 0.5f, r, h - r);
+            return Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(cx, cy));
         }
 
         /// <summary>Hard-edged pixel circle, or a ring of the given thickness in pixels.</summary>

@@ -57,6 +57,7 @@ namespace Axiom.MiniGames.EarthResources
             instruction.rectTransform.Anchor(new Vector2(0.5f, 1f), new Vector2(0, -150), new Vector2(1500, 60));
 
             feedback = UIKit.CreateLabel(screen, "", 34, UIKit.TextMain, TextAnchor.MiddleCenter, FontStyle.Bold);
+            UIKit.MakePill(feedback);
             feedback.rectTransform.Anchor(new Vector2(0.5f, 1f), new Vector2(0, -215), new Vector2(1700, 60));
 
             board = UIKit.CreateRect("Board", screen).Stretch();
@@ -180,6 +181,7 @@ namespace Axiom.MiniGames.EarthResources
                 Tween.Pop(bin.Count.transform, 1.5f, 0.4f);
                 var p = Fx.PosOf(bin.Image.transform);
                 Fx.Sparkles(p, UIKit.Accent, 22, 500f);
+                Sfx.Correct();
                 Fx.Shockwave(p, bin.Color, 420f);
 
                 SetFeedback((firstTry ? "Great! " : "Yes! ") + item.Fact, UIKit.Good);
@@ -189,6 +191,7 @@ namespace Axiom.MiniGames.EarthResources
             else
             {
                 firstTry = false;
+                Sfx.Wrong();
                 Fx.Puff(Fx.PosOf(drag.Rect), UIKit.Bad);
                 Tween.MoveArc(drag.Rect, cardHome, 200f, 0.6f);
                 Tween.Shake(bin.Image.rectTransform);

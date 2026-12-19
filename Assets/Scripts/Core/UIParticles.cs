@@ -182,6 +182,7 @@ namespace Axiom.Core
         /// <summary>Confetti fountain shooting up from a point.</summary>
         public static void ConfettiBurst(Vector2 pos, int count = 40)
         {
+            Sfx.Play("sfx_confetti");
             var fx = UIParticles.Front;
             if (fx == null) return;
             for (int i = 0; i < count; i++)
@@ -197,6 +198,7 @@ namespace Axiom.Core
         /// <summary>Confetti raining down over the whole screen.</summary>
         public static void ConfettiRain(int count = 140)
         {
+            Sfx.Play("sfx_confetti");
             var fx = UIParticles.Front;
             if (fx == null) return;
             var size = fx.Rect.rect.size;
@@ -214,6 +216,7 @@ namespace Axiom.Core
         /// <summary>Hyperspace jump: light streaks fly out from the centre.</summary>
         public static void Warp(int count = 80)
         {
+            Sfx.Play("sfx_whoosh");
             var fx = UIParticles.Front;
             if (fx == null) return;
             for (int i = 0; i < count; i++)

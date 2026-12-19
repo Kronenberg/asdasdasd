@@ -10,9 +10,14 @@ namespace Axiom.MiniGames.EarthResources
     /// <summary>"Earth's Treasures": natural resources, rocks, metals and salt (grade 5, unit 1).</summary>
     public sealed class EarthGame : MiniGame
     {
-        public override string Title => "Earth's Treasures";
-        public override string Subtitle => "Rocks, metals, salt and more";
+        public override string Id => "earth";
+        public override string Title => Loc.T("game.earth.title");
+        public override string Subtitle => Loc.T("game.earth.subtitle");
         public override Color Color => new Color(0.78f, 0.5f, 0.2f);
+        // Locked for now: the card shows "Coming soon". All modes stay in the project; set to true to unlock.
+        public override bool IsAvailable => false;
+        public override Color CardColor => new Color(0.97f, 0.7f, 0.36f);
+        public override void DrawCardArt(RectTransform area) => CardArt.Treasure(area);
 
         public override void Open(GameHub hub) => ShowMenu(hub, true);
 
@@ -36,15 +41,12 @@ namespace Axiom.MiniGames.EarthResources
 
         static void AddModeButton(RectTransform s, int index, string title, string subtitle, Color color, Action onClick)
         {
-            var b = UIKit.CreateButton(s, title, color, onClick, 44);
+            // soft pastel version of the mode colour, ink text like the reference menus
+            var fill = Color.Lerp(color, UIKit.Cream, 0.4f);
+            var b = UIKit.CreateMenuButton(s, title, subtitle, fill, null, onClick);
             var rt = (RectTransform)b.transform;
             rt.At(new Vector2(450, 255 - index * 175), new Vector2(760, 150));
             Tween.MoveFrom(rt, new Vector2(900, 0), 0.6f, 0.2f + index * 0.08f);
-
-            var t = b.GetComponentInChildren<Text>();
-            t.rectTransform.Anchor(new Vector2(0.5f, 0.5f), new Vector2(0, 24), new Vector2(720, 60));
-            var sub = UIKit.CreateLabel(b.transform, subtitle, 28, new Color(1, 1, 1, 0.85f));
-            sub.rectTransform.At(new Vector2(0, -34), new Vector2(720, 44));
         }
     }
 
@@ -80,7 +82,7 @@ namespace Axiom.MiniGames.EarthResources
             Text label = null;
             if (showName)
             {
-                label = UIKit.CreateLabel(bg.rectTransform, item.Name, fontSize, CardText, TextAnchor.MiddleCenter, FontStyle.Bold);
+                label = UIKit.CreateInkLabel(bg.rectTransform, item.Name, fontSize + 2); // plain ink: an outline makes dark text unreadable
                 label.rectTransform.At(new Vector2(0, -size.y * 0.5f + fontSize + 6f), new Vector2(size.x - 20f, fontSize * 2.4f));
             }
 

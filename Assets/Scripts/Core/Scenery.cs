@@ -17,8 +17,55 @@ namespace Axiom.Core
 
         // ---------------- sky ----------------
 
+        // ---------------- painted backgrounds ----------------
+        // Optional art in Assets/Resources/Backgrounds/. If a file is missing, the code-drawn version is used.
+        //   BackgroundMission.png - deep space, the bottom layer (seen alone while flying in Space Mission)
+        //   Background.png        - dusk sky with the lake landscape, laid over it on all other screens
+
+        //   BackgroundOrder/Find/Quiz.png - per-mode backgrounds, shown over Background.png (GameHub.NewScreen)
+
+        public static Sprite LoadBackground(string name) => Resources.Load<Sprite>("Backgrounds/" + name);
+
+        /// <summary>Full-screen picture that keeps its aspect and covers the whole screen (edges may be cropped).</summary>
+        public static Image FullScreen(RectTransform parent, string name, Sprite sprite)
+        {
+            var img = UIKit.CreateImage(parent, name, sprite, Color.white);
+            img.raycastTarget = false;
+            var rt = img.rectTransform;
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
+            var fit = img.gameObject.AddComponent<AspectRatioFitter>();
+            fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+            fit.aspectRatio = sprite.rect.width / sprite.rect.height;
+            return img;
+        }
+
+        /// <summary>
+        /// The painted dusk background with the landscape, or null if there is no Background.png.
+        /// Returns its root so the hub can fade it out (Space Mission) like the code-drawn landscape.
+        /// </summary>
+        public static RectTransform BuildPaintedScenery(RectTransform parent)
+        {
+            var sprite = LoadBackground("Background");
+            if (sprite == null) return null;
+
+            var root = UIKit.CreateRect("PaintedScenery", parent).Stretch();
+            var img = FullScreen(root, "Background", sprite);
+
+            // warm pulsing glow on the lantern and the observatory windows (positions in the picture, 0..1)
+            AddLight(img.rectTransform, new Vector2(0.212f, 0.08f), 110f);
+            AddLight(img.rectTransform, new Vector2(0.838f, 0.14f), 170f);
+            return root;
+        }
+
         public static void BuildSky(RectTransform parent)
         {
+            var space = LoadBackground("BackgroundMission");
+            if (space != null)
+            {
+                FullScreen(parent, "Sky", space);
+                return;
+            }
+
             var sky = UIKit.CreateImage(parent, "Sky", MakeSky(), Color.white);
             sky.rectTransform.Stretch();
 

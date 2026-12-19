@@ -5,45 +5,36 @@ using UnityEngine.UI;
 
 namespace Axiom.MiniGames.SolarSystem
 {
-    /// <summary>Solar System mini-game: a menu with a live orbiting solar system and three learning modes.</summary>
+    /// <summary>Solar System topic: opens the Space journey map (SpaceMap) whose levels are the learning modes.</summary>
     public sealed class SolarSystemGame : MiniGame
     {
-        public override string Title => "Solar System";
-        public override string Subtitle => "Explore the planets around our Sun";
+        public override string Id => "space";
+        public override string Title => Loc.T("game.solar.title");
+        public override string Subtitle => Loc.T("game.solar.subtitle");
         public override Color Color => new Color(0.24f, 0.34f, 0.85f);
+        public override Color CardColor => new Color(0.33f, 0.45f, 0.86f);
 
-        public override void Open(GameHub hub) => ShowMenu(hub, true);
-
-        static void ShowMenu(GameHub hub, bool warp)
+        /// <summary>Home card picture: Saturn with two little planets around it.</summary>
+        public override void DrawCardArt(RectTransform area)
         {
-            var s = hub.NewScreen("SolarSystemMenu", warp);
-            UIKit.CreateHeader(s, "Solar System", hub.ShowHome);
-
-            OrbitSystem.Create(s, new Vector2(-470, -40));
-
-            void Back() => ShowMenu(hub, false);
-            AddModeButton(s, 0, "Planet Order", "Put the planets in order from the Sun",
-                new Color(0.95f, 0.55f, 0.2f), () => new PlanetOrderMode(hub, Back).Start());
-            AddModeButton(s, 1, "Find the Planet", "Can you spot the right planet?",
-                new Color(0.25f, 0.68f, 0.5f), () => new FindPlanetMode(hub, Back).Start());
-            AddModeButton(s, 2, "Space Quiz", "Answer fun questions about space",
-                new Color(0.62f, 0.38f, 0.85f), () => new SpaceQuizMode(hub, Back).Start());
-            AddModeButton(s, 3, "Space Mission", "Pack, launch and fly to a planet!",
-                new Color(0.9f, 0.35f, 0.45f), () => new SpaceMissionMode(hub, Back).Start());
+            AddCardPlanet(area, "Neptune", new Vector2(-135, 95), 62f, 0.4f);
+            AddCardPlanet(area, "Mars", new Vector2(140, -85), 50f, 1.3f);
+            var saturn = AddCardPlanet(area, "Saturn", new Vector2(0, -5), 170f, 0f);
+            saturn.gameObject.AddComponent<Bob>().Amplitude = new Vector2(0f, 6f);
         }
 
-        static void AddModeButton(RectTransform s, int index, string title, string subtitle, Color color, Action onClick)
+        static RectTransform AddCardPlanet(RectTransform area, string name, Vector2 pos, float height, float phase)
         {
-            var b = UIKit.CreateButton(s, title, color, onClick, 46);
-            var rt = (RectTransform)b.transform;
-            rt.At(new Vector2(450, 255 - index * 175), new Vector2(720, 150));
-            Tween.MoveFrom(rt, new Vector2(900, 0), 0.6f, 0.2f + index * 0.1f);
-
-            var t = b.GetComponentInChildren<Text>();
-            t.rectTransform.Anchor(new Vector2(0.5f, 0.5f), new Vector2(0, 24), new Vector2(680, 60));
-            var sub = UIKit.CreateLabel(b.transform, subtitle, 28, new Color(1, 1, 1, 0.85f));
-            sub.rectTransform.At(new Vector2(0, -34), new Vector2(680, 44));
+            var sprite = PlanetArt.Get(SolarSystemData.ByName(name));
+            var img = UIKit.CreateImage(area, name, sprite, Color.white);
+            img.raycastTarget = false;
+            img.rectTransform.At(pos, new Vector2(height * PlanetArt.Aspect(sprite), height));
+            if (phase > 0f) img.rectTransform.localRotation = Quaternion.Euler(0, 0, phase * 10f);
+            return img.rectTransform;
         }
+
+        /// <summary>Opens the Space journey map; its levels start the modes.</summary>
+        public override void Open(GameHub hub) => SpaceMap.Show(hub, true);
     }
 
     /// <summary>A planet on screen: an invisible hit area (root) holding a glow halo and a gently floating picture.</summary>

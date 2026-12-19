@@ -1,0 +1,1060 @@
+{
+  "table": {
+    "headers": [
+      {
+        "en": "Planet",
+        "he": "כוכב הלכת"
+      },
+      {
+        "en": "Distance from the Sun",
+        "he": "מרחק מהשמש"
+      },
+      {
+        "en": "Average temperature",
+        "he": "טמפרטורה ממוצעת"
+      },
+      {
+        "en": "One year lasts",
+        "he": "אורך השנה"
+      }
+    ],
+    "rows": [
+      {
+        "planet": "Venus",
+        "cells": [
+          {
+            "en": "108 million km",
+            "he": "108 מיליון ק\"מ"
+          },
+          {
+            "en": "450 °C",
+            "he": "450 °C"
+          },
+          {
+            "en": "225 days",
+            "he": "225 ימים"
+          }
+        ]
+      },
+      {
+        "planet": "Earth",
+        "cells": [
+          {
+            "en": "150 million km",
+            "he": "150 מיליון ק\"מ"
+          },
+          {
+            "en": "15 °C",
+            "he": "15 °C"
+          },
+          {
+            "en": "365 days",
+            "he": "365 ימים"
+          }
+        ]
+      },
+      {
+        "planet": "Jupiter",
+        "cells": [
+          {
+            "en": "778 million km",
+            "he": "778 מיליון ק\"מ"
+          },
+          {
+            "en": "-140 °C",
+            "he": "-140 °C"
+          },
+          {
+            "en": "12 years",
+            "he": "12 שנים"
+          }
+        ]
+      },
+      {
+        "planet": "Uranus",
+        "cells": [
+          {
+            "en": "2,875 million km",
+            "he": "2,875 מיליון ק\"מ"
+          },
+          {
+            "en": "-215 °C",
+            "he": "-215 °C"
+          },
+          {
+            "en": "84 years",
+            "he": "84 שנים"
+          }
+        ]
+      }
+    ]
+  },
+  "objects": [
+    {
+      "id": "universe",
+      "name": {
+        "en": "Universe",
+        "he": "יקום"
+      }
+    },
+    {
+      "id": "galaxy",
+      "name": {
+        "en": "Galaxy",
+        "he": "גלקסיה"
+      }
+    },
+    {
+      "id": "solarsystem",
+      "name": {
+        "en": "Solar System",
+        "he": "מערכת השמש"
+      }
+    },
+    {
+      "id": "star",
+      "name": {
+        "en": "Star",
+        "he": "כוכב"
+      }
+    },
+    {
+      "id": "sun",
+      "name": {
+        "en": "Sun",
+        "he": "השמש"
+      }
+    },
+    {
+      "id": "planet",
+      "name": {
+        "en": "Planet",
+        "he": "כוכב לכת"
+      }
+    },
+    {
+      "id": "earth",
+      "name": {
+        "en": "Earth",
+        "he": "כדור הארץ"
+      }
+    },
+    {
+      "id": "moon",
+      "name": {
+        "en": "Moon",
+        "he": "ירח"
+      }
+    },
+    {
+      "id": "telescope",
+      "name": {
+        "en": "Telescope",
+        "he": "טלסקופ"
+      }
+    },
+    {
+      "id": "satellite",
+      "name": {
+        "en": "Satellite",
+        "he": "לוויין"
+      }
+    },
+    {
+      "id": "spacesuit",
+      "name": {
+        "en": "Spacesuit",
+        "he": "חליפת חלל"
+      }
+    },
+    {
+      "id": "rover",
+      "name": {
+        "en": "Mars rover",
+        "he": "רכב חלל"
+      }
+    },
+    {
+      "id": "station",
+      "name": {
+        "en": "Space station",
+        "he": "תחנת חלל"
+      }
+    },
+    {
+      "id": "rocket",
+      "name": {
+        "en": "Rocket",
+        "he": "חללית"
+      }
+    },
+    {
+      "id": "true",
+      "name": {
+        "en": "True",
+        "he": "נכון"
+      }
+    },
+    {
+      "id": "false",
+      "name": {
+        "en": "False",
+        "he": "לא נכון"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "category": "planets",
+      "type": "planet",
+      "difficulty": 1,
+      "answer": "Mercury",
+      "text": {
+        "en": "Which planet is closest to the Sun?",
+        "he": "איזה כוכב לכת הכי קרוב לשמש?"
+      },
+      "explanation": {
+        "en": "Mercury is the closest planet to the Sun. A year there lasts only 88 days!",
+        "he": "כוכב חמה הוא הכי קרוב לשמש. שנה שם נמשכת רק 88 ימים!"
+      }
+    },
+    {
+      "category": "planets",
+      "type": "planet",
+      "difficulty": 1,
+      "answer": "Mercury",
+      "text": {
+        "en": "Which planet is the smallest?",
+        "he": "איזה כוכב לכת הכי קטן?"
+      },
+      "explanation": {
+        "en": "Mercury is the smallest planet. It is only a little bigger than our Moon.",
+        "he": "כוכב חמה הוא כוכב הלכת הקטן ביותר. הוא רק קצת יותר גדול מהירח שלנו."
+      }
+    },
+    {
+      "category": "planets",
+      "type": "planet",
+      "difficulty": 2,
+      "answer": "Venus",
+      "text": {
+        "en": "Which planet is the hottest, even though it is not the closest to the Sun?",
+        "he": "איזה כוכב לכת הכי חם, למרות שהוא לא הכי קרוב לשמש?"
+      },
+      "explanation": {
+        "en": "Venus is even hotter than Mercury: its thick clouds trap heat like a blanket. About 450 °C!",
+        "he": "נוגה חמה אפילו יותר מכוכב חמה: העננים העבים שלה שומרים את החום כמו שמיכה. כ-450 מעלות!"
+      }
+    },
+    {
+      "category": "planets",
+      "type": "planet",
+      "difficulty": 3,
+      "answer": "Venus",
+      "text": {
+        "en": "On which planet does the Sun rise in the west?",
+        "he": "באיזה כוכב לכת השמש זורחת במערב?"
+      },
+      "explanation": {
+        "en": "Venus spins backwards, so the Sun rises in the west and sets in the east!",
+        "he": "נוגה מסתובבת הפוך, ולכן השמש זורחת שם במערב ושוקעת במזרח!"
+      }
+    },
+    {
+      "category": "planets",
+      "type": "planet",
+      "difficulty": 1,
+      "answer": "Earth",
+      "text": {
+        "en": "Which planet do we live on?",
+        "he": "על איזה כוכב לכת אנחנו גרים?"
+      },
+      "explanation": {
+        "en": "We live on Earth, the third planet from the Sun.",
+        "he": "אנחנו גרים על כדור הארץ, כוכב הלכת השלישי מהשמש."
+      }
+    },
+    {
+      "category": "planets",
+      "type": "planet",
+      "difficulty": 1,
+      "answer": "Earth",
+      "text": {
+        "en": "Which is the only planet we know has life?",
+        "he": "על איזה כוכב לכת ידוע לנו שיש חיים?"
+      },
+      "explanation": {
+        "en": "Earth has liquid water, air, light and the right temperature. That is what life needs!",
+        "he": "בכדור הארץ יש מים נוזליים, אוויר, אור וטמפרטורה מתאימה. זה מה שחיים צריכים!"
+      }
+    },
+    {
+      "category": "planets",
+      "type": "planet",
+      "difficulty": 1,
+      "answer": "Mars",
+      "text": {
+        "en": "Which planet is called the Red Planet?",
+        "he": "איזה כוכב לכת נקרא \"כוכב הלכת האדום\"?"
+      },
+      "explanation": {
+        "en": "Mars looks red because it is covered in rusty dust.",
+        "he": "מאדים נראה אדום כי הוא מכוסה באבק חלוד."
+      }
+    },
+    {
+      "category": "planets",
+      "type": "planet",
+      "difficulty": 2,
+      "answer": "Mars",
+      "text": {
+        "en": "Which planet has the tallest volcano?",
+        "he": "באיזה כוכב לכת נמצא הר הגעש הגבוה ביותר?"
+      },
+      "explanation": {
+        "en": "Olympus Mons on Mars is about 2.5 times taller than Mount Everest!",
+        "he": "הר אולימפוס במאדים גבוה בערך פי 2.5 מהאוורסט!"
+      }
+    },
+    {
+      "category": "planets",
+      "type": "planet",
+      "difficulty": 1,
+      "answer": "Jupiter",
+      "text": {
+        "en": "Which planet is the biggest?",
+        "he": "איזה כוכב לכת הכי גדול?"
+      },
+      "explanation": {
+        "en": "Jupiter is so big that more than 1,000 Earths could fit inside it!",
+        "he": "צדק כל כך גדול שיותר מ-1,000 כדורי ארץ יכולים להיכנס לתוכו!"
+      }
+    },
+    {
+      "category": "planets",
+      "type": "planet",
+      "difficulty": 2,
+      "answer": "Jupiter",
+      "text": {
+        "en": "Which planet has a giant storm called the Great Red Spot?",
+        "he": "לאיזה כוכב לכת יש סופה ענקית שנקראת \"הכתם האדום הגדול\"?"
+      },
+      "explanation": {
+        "en": "The Great Red Spot on Jupiter is a storm bigger than the whole Earth!",
+        "he": "הכתם האדום הגדול בצדק הוא סופה גדולה יותר מכל כדור הארץ!"
+      }
+    },
+    {
+      "category": "planets",
+      "type": "planet",
+      "difficulty": 1,
+      "answer": "Saturn",
+      "text": {
+        "en": "Which planet has big, beautiful rings?",
+        "he": "לאיזה כוכב לכת יש טבעות גדולות ויפות?"
+      },
+      "explanation": {
+        "en": "Saturn's rings are made of countless chunks of ice and rock.",
+        "he": "הטבעות של שבתאי עשויות מאינספור חתיכות של קרח וסלע."
+      }
+    },
+    {
+      "category": "planets",
+      "type": "planet",
+      "difficulty": 2,
+      "answer": "Uranus",
+      "text": {
+        "en": "Which planet spins on its side?",
+        "he": "איזה כוכב לכת מסתובב על הצד?"
+      },
+      "explanation": {
+        "en": "Uranus is tipped over, so it rolls around the Sun on its side.",
+        "he": "אורנוס מוטה על הצד, ולכן הוא \"מתגלגל\" סביב השמש."
+      }
+    },
+    {
+      "category": "planets",
+      "type": "planet",
+      "difficulty": 1,
+      "answer": "Neptune",
+      "text": {
+        "en": "Which planet is farthest from the Sun?",
+        "he": "איזה כוכב לכת הכי רחוק מהשמש?"
+      },
+      "explanation": {
+        "en": "Neptune is the farthest planet. It takes 165 years to go around the Sun!",
+        "he": "נפטון הוא כוכב הלכת הרחוק ביותר. לוקח לו 165 שנים להקיף את השמש!"
+      }
+    },
+    {
+      "category": "planets",
+      "type": "planet",
+      "difficulty": 2,
+      "answer": "Neptune",
+      "text": {
+        "en": "Which planet has the strongest winds?",
+        "he": "באיזה כוכב לכת נושבות הרוחות החזקות ביותר?"
+      },
+      "explanation": {
+        "en": "Winds on Neptune can blow faster than 2,000 km per hour!",
+        "he": "הרוחות בנפטון יכולות לנשוב מהר יותר מ-2,000 קילומטר בשעה!"
+      }
+    },
+    {
+      "category": "planets",
+      "type": "planet",
+      "difficulty": 2,
+      "answer": "Jupiter",
+      "text": {
+        "en": "Which gas giant is closest to the Sun?",
+        "he": "איזה ענק גזים הכי קרוב לשמש?"
+      },
+      "explanation": {
+        "en": "The gas giants are Jupiter, Saturn, Uranus and Neptune. Jupiter comes first, right after the asteroid belt.",
+        "he": "ענקי הגזים הם צדק, שבתאי, אורנוס ונפטון. צדק הוא הראשון מביניהם, מיד אחרי חגורת האסטרואידים."
+      }
+    },
+    {
+      "category": "planets",
+      "type": "planet",
+      "difficulty": 2,
+      "answer": "Mars",
+      "text": {
+        "en": "Which rocky planet is farthest from the Sun?",
+        "he": "איזה כוכב לכת ארצי (סלעי) הכי רחוק מהשמש?"
+      },
+      "explanation": {
+        "en": "The rocky planets are Mercury, Venus, Earth and Mars. Mars is the last of them.",
+        "he": "כוכבי הלכת הארציים הם חמה, נוגה, ארץ ומאדים. מאדים הוא האחרון מביניהם."
+      }
+    },
+    {
+      "category": "planets",
+      "type": "planet",
+      "difficulty": 2,
+      "answer": "Mercury",
+      "text": {
+        "en": "Which planet has the shortest year?",
+        "he": "לאיזה כוכב לכת יש את השנה הקצרה ביותר?"
+      },
+      "explanation": {
+        "en": "Mercury is closest to the Sun, so its trip around the Sun is the shortest: only 88 days.",
+        "he": "כוכב חמה הכי קרוב לשמש, ולכן ההקפה שלו הכי קצרה: רק 88 ימים."
+      }
+    },
+    {
+      "category": "table",
+      "type": "planet",
+      "difficulty": 3,
+      "answer": "Venus",
+      "text": {
+        "en": "Look at the table. On which planet would you celebrate the most birthdays?",
+        "he": "הסתכלו בטבלה. באיזה כוכב לכת אפשר לחגוג הכי הרבה ימי הולדת?"
+      },
+      "explanation": {
+        "en": "A year on Venus lasts only 225 days, the shortest in the table, so birthdays come more often!",
+        "he": "שנה בנוגה נמשכת רק 225 ימים, הכי קצרה בטבלה, ולכן ימי ההולדת מגיעים לעתים קרובות יותר!"
+      },
+      "options": [
+        "Venus",
+        "Earth",
+        "Jupiter",
+        "Uranus"
+      ],
+      "table": true
+    },
+    {
+      "category": "table",
+      "type": "planet",
+      "difficulty": 3,
+      "answer": "Uranus",
+      "text": {
+        "en": "Look at the table. Which planet has the longest year?",
+        "he": "הסתכלו בטבלה. לאיזה כוכב לכת יש את השנה הארוכה ביותר?"
+      },
+      "explanation": {
+        "en": "Uranus is the farthest from the Sun in the table, so its path around the Sun is the longest: 84 years!",
+        "he": "אורנוס הכי רחוק מהשמש בטבלה, ולכן המסלול שלו סביב השמש הכי ארוך: 84 שנים!"
+      },
+      "options": [
+        "Venus",
+        "Earth",
+        "Jupiter",
+        "Uranus"
+      ],
+      "table": true
+    },
+    {
+      "category": "table",
+      "type": "planet",
+      "difficulty": 3,
+      "answer": "Uranus",
+      "text": {
+        "en": "Look at the table. Which planet is the coldest?",
+        "he": "הסתכלו בטבלה. איזה כוכב לכת הכי קר?"
+      },
+      "explanation": {
+        "en": "The farther a planet is from the Sun, the colder it is. Uranus is the farthest here: -215 °C.",
+        "he": "ככל שכוכב הלכת רחוק יותר מהשמש, הוא קר יותר. אורנוס הכי רחוק כאן: 215- מעלות."
+      },
+      "options": [
+        "Venus",
+        "Earth",
+        "Jupiter",
+        "Uranus"
+      ],
+      "table": true
+    },
+    {
+      "category": "table",
+      "type": "planet",
+      "difficulty": 3,
+      "answer": "Venus",
+      "text": {
+        "en": "Look at the table. Which planet is the closest to the Sun?",
+        "he": "הסתכלו בטבלה. איזה כוכב לכת שבטבלה הכי קרוב לשמש?"
+      },
+      "explanation": {
+        "en": "Trick question! Venus is 108 million km from the Sun, closer than Earth's 150 million km.",
+        "he": "שאלה מכשילה! נוגה נמצאת 108 מיליון ק\"מ מהשמש, קרוב יותר מכדור הארץ (150 מיליון ק\"מ)."
+      },
+      "options": [
+        "Venus",
+        "Earth",
+        "Jupiter",
+        "Uranus"
+      ],
+      "table": true
+    },
+    {
+      "category": "starOrPlanet",
+      "type": "object",
+      "difficulty": 1,
+      "answer": "star",
+      "options": [
+        "star",
+        "planet"
+      ],
+      "text": {
+        "en": "It makes its own light and heat. Is it a star or a planet?",
+        "he": "הוא מפיק אור וחום בעצמו. זה כוכב או כוכב לכת?"
+      },
+      "explanation": {
+        "en": "Stars make their own light and heat. They are luminous bodies.",
+        "he": "כוכבים מפיקים אור וחום בעצמם. הם גוף מאיר."
+      }
+    },
+    {
+      "category": "starOrPlanet",
+      "type": "object",
+      "difficulty": 1,
+      "answer": "planet",
+      "options": [
+        "star",
+        "planet"
+      ],
+      "text": {
+        "en": "It does not make light. It reflects the light of the Sun. Star or planet?",
+        "he": "הוא לא מפיק אור, אלא מחזיר את האור של השמש. כוכב או כוכב לכת?"
+      },
+      "explanation": {
+        "en": "Planets are lit bodies: we see them because they reflect sunlight.",
+        "he": "כוכבי לכת הם גוף מואר: אנחנו רואים אותם כי הם מחזירים את אור השמש."
+      }
+    },
+    {
+      "category": "starOrPlanet",
+      "type": "object",
+      "difficulty": 1,
+      "answer": "planet",
+      "options": [
+        "star",
+        "planet"
+      ],
+      "text": {
+        "en": "It moves around a star in a fixed path. Star or planet?",
+        "he": "הוא מקיף כוכב במסלול קבוע. כוכב או כוכב לכת?"
+      },
+      "explanation": {
+        "en": "A planet goes around a star. Its path is called an orbit.",
+        "he": "כוכב לכת מקיף כוכב. המסלול שלו נקרא מסלול הקפה."
+      }
+    },
+    {
+      "category": "starOrPlanet",
+      "type": "object",
+      "difficulty": 2,
+      "answer": "planet",
+      "options": [
+        "star",
+        "planet"
+      ],
+      "text": {
+        "en": "Moons go around it. Star or planet?",
+        "he": "ירחים מקיפים אותו. כוכב או כוכב לכת?"
+      },
+      "explanation": {
+        "en": "Moons go around planets. Earth has one Moon, Saturn has more than a hundred!",
+        "he": "ירחים מקיפים כוכבי לכת. לכדור הארץ יש ירח אחד, ולשבתאי יותר ממאה!"
+      }
+    },
+    {
+      "category": "starOrPlanet",
+      "type": "object",
+      "difficulty": 1,
+      "answer": "star",
+      "options": [
+        "star",
+        "planet"
+      ],
+      "text": {
+        "en": "Our Sun is a...",
+        "he": "השמש שלנו היא..."
+      },
+      "explanation": {
+        "en": "The Sun is a star, the closest star to us. Every star in the night sky is a faraway sun!",
+        "he": "השמש היא כוכב, הכוכב הקרוב ביותר אלינו. כל כוכב בשמי הלילה הוא שמש רחוקה!"
+      }
+    },
+    {
+      "category": "starOrPlanet",
+      "type": "object",
+      "difficulty": 2,
+      "answer": "star",
+      "options": [
+        "star",
+        "planet"
+      ],
+      "text": {
+        "en": "Most of the twinkling lights in the night sky are...",
+        "he": "רוב האורות המנצנצים בשמי הלילה הם..."
+      },
+      "explanation": {
+        "en": "Most lights in the night sky are stars: they shine with their own light. Only a few are planets.",
+        "he": "רוב האורות בשמי הלילה הם כוכבים: הם מאירים באור של עצמם. רק מעטים הם כוכבי לכת."
+      }
+    },
+    {
+      "category": "trueOrFalse",
+      "type": "object",
+      "difficulty": 1,
+      "answer": "false",
+      "options": [
+        "true",
+        "false"
+      ],
+      "text": {
+        "en": "True or false: the Sun goes around the Earth.",
+        "he": "נכון או לא נכון: השמש מקיפה את כדור הארץ."
+      },
+      "explanation": {
+        "en": "It only looks that way because the Earth spins. In fact, the Earth goes around the Sun!",
+        "he": "זה רק נראה כך כי כדור הארץ מסתובב. בעצם כדור הארץ מקיף את השמש!"
+      }
+    },
+    {
+      "category": "trueOrFalse",
+      "type": "object",
+      "difficulty": 1,
+      "answer": "false",
+      "options": [
+        "true",
+        "false"
+      ],
+      "text": {
+        "en": "True or false: the Moon is a planet.",
+        "he": "נכון או לא נכון: הירח הוא כוכב לכת."
+      },
+      "explanation": {
+        "en": "The Moon goes around a planet, the Earth. Bodies that go around planets are called moons.",
+        "he": "הירח מקיף כוכב לכת, את כדור הארץ. גופים שמקיפים כוכבי לכת נקראים ירחים."
+      }
+    },
+    {
+      "category": "trueOrFalse",
+      "type": "object",
+      "difficulty": 2,
+      "answer": "true",
+      "options": [
+        "true",
+        "false"
+      ],
+      "text": {
+        "en": "True or false: our Solar System is part of the Milky Way galaxy.",
+        "he": "נכון או לא נכון: מערכת השמש שלנו היא חלק מגלקסיית שביל החלב."
+      },
+      "explanation": {
+        "en": "The Milky Way is our galaxy. The Solar System is a tiny part of it.",
+        "he": "שביל החלב הוא הגלקסיה שלנו. מערכת השמש היא חלק קטנטן ממנה."
+      }
+    },
+    {
+      "category": "trueOrFalse",
+      "type": "object",
+      "difficulty": 2,
+      "answer": "false",
+      "options": [
+        "true",
+        "false"
+      ],
+      "text": {
+        "en": "True or false: the Solar System has only the Sun and 8 planets.",
+        "he": "נכון או לא נכון: במערכת השמש יש רק את השמש ו-8 כוכבי לכת."
+      },
+      "explanation": {
+        "en": "It also has dwarf planets, moons, asteroids and comets.",
+        "he": "יש בה גם כוכבי לכת ננסיים, ירחים, אסטרואידים ושביטים."
+      }
+    },
+    {
+      "category": "trueOrFalse",
+      "type": "object",
+      "difficulty": 2,
+      "answer": "true",
+      "options": [
+        "true",
+        "false"
+      ],
+      "text": {
+        "en": "True or false: the farther a planet is from the Sun, the longer its year.",
+        "he": "נכון או לא נכון: ככל שכוכב הלכת רחוק יותר מהשמש, השנה שלו ארוכה יותר."
+      },
+      "explanation": {
+        "en": "A farther planet has a longer path around the Sun, so its year is longer.",
+        "he": "לכוכב לכת רחוק יש מסלול ארוך יותר סביב השמש, ולכן השנה שלו ארוכה יותר."
+      }
+    },
+    {
+      "category": "trueOrFalse",
+      "type": "object",
+      "difficulty": 3,
+      "answer": "false",
+      "options": [
+        "true",
+        "false"
+      ],
+      "text": {
+        "en": "True or false: people could live on Mars without special equipment.",
+        "he": "נכון או לא נכון: בני אדם יכולים לחיות על מאדים בלי ציוד מיוחד."
+      },
+      "explanation": {
+        "en": "Mars is very cold (about -55 °C), has no liquid water and no air we can breathe.",
+        "he": "מאדים קר מאוד (כ-55- מעלות), אין בו מים נוזליים ואין אוויר שאפשר לנשום."
+      }
+    },
+    {
+      "category": "trueOrFalse",
+      "type": "object",
+      "difficulty": 2,
+      "answer": "false",
+      "options": [
+        "true",
+        "false"
+      ],
+      "text": {
+        "en": "True or false: the Sun is the only star in the universe.",
+        "he": "נכון או לא נכון: השמש היא הכוכב היחיד ביקום."
+      },
+      "explanation": {
+        "en": "There are billions and billions of stars. The Sun is just the one closest to us.",
+        "he": "יש מיליארדי מיליארדים של כוכבים. השמש היא פשוט הכוכב הקרוב אלינו."
+      }
+    },
+    {
+      "category": "trueOrFalse",
+      "type": "object",
+      "difficulty": 3,
+      "answer": "true",
+      "options": [
+        "true",
+        "false"
+      ],
+      "text": {
+        "en": "True or false: life like ours needs liquid water, air, light and the right temperature.",
+        "he": "נכון או לא נכון: חיים כמו שלנו צריכים מים נוזליים, אוויר, אור וטמפרטורה מתאימה."
+      },
+      "explanation": {
+        "en": "That's why scientists look for these conditions on other planets.",
+        "he": "בגלל זה מדענים מחפשים את התנאים האלה בכוכבי לכת אחרים."
+      }
+    },
+    {
+      "category": "trueOrFalse",
+      "type": "object",
+      "difficulty": 3,
+      "answer": "true",
+      "options": [
+        "true",
+        "false"
+      ],
+      "text": {
+        "en": "True or false: scientists think we should look for life on Mars under the ground.",
+        "he": "נכון או לא נכון: מדענים חושבים שצריך לחפש חיים במאדים מתחת לפני הקרקע."
+      },
+      "explanation": {
+        "en": "Spacecraft found no life on the surface of Mars. Under the ground it may be warmer and wetter.",
+        "he": "חלליות לא מצאו חיים על פני מאדים. מתחת לקרקע אולי חם ורטוב יותר."
+      }
+    },
+    {
+      "category": "universe",
+      "type": "object",
+      "difficulty": 2,
+      "answer": "universe",
+      "options": [
+        "universe",
+        "galaxy",
+        "solarsystem",
+        "star"
+      ],
+      "text": {
+        "en": "Which is the biggest? It contains everything else.",
+        "he": "מה הכי גדול? הוא מכיל את כל השאר."
+      },
+      "explanation": {
+        "en": "The universe contains all the galaxies, stars and planets, and the space between them.",
+        "he": "היקום מכיל את כל הגלקסיות, הכוכבים וכוכבי הלכת, ואת החלל שביניהם."
+      }
+    },
+    {
+      "category": "universe",
+      "type": "object",
+      "difficulty": 2,
+      "answer": "moon",
+      "options": [
+        "galaxy",
+        "solarsystem",
+        "earth",
+        "moon"
+      ],
+      "text": {
+        "en": "Which of these is the smallest?",
+        "he": "מה הכי קטן מכל אלה?"
+      },
+      "explanation": {
+        "en": "Galaxy > Solar System > Earth > Moon. The Moon is smaller than the Earth it goes around.",
+        "he": "גלקסיה > מערכת השמש > כדור הארץ > ירח. הירח קטן יותר מכדור הארץ שהוא מקיף."
+      }
+    },
+    {
+      "category": "universe",
+      "type": "object",
+      "difficulty": 3,
+      "answer": "galaxy",
+      "options": [
+        "galaxy",
+        "star",
+        "moon",
+        "planet"
+      ],
+      "text": {
+        "en": "Our Solar System is inside a...",
+        "he": "מערכת השמש שלנו נמצאת בתוך..."
+      },
+      "explanation": {
+        "en": "Our Solar System is in the Milky Way galaxy, together with billions of other stars.",
+        "he": "מערכת השמש שלנו נמצאת בגלקסיית שביל החלב, יחד עם מיליארדי כוכבים אחרים."
+      }
+    },
+    {
+      "category": "universe",
+      "type": "object",
+      "difficulty": 1,
+      "answer": "moon",
+      "options": [
+        "moon",
+        "sun",
+        "galaxy",
+        "solarsystem"
+      ],
+      "text": {
+        "en": "What goes around the Earth?",
+        "he": "מה מקיף את כדור הארץ?"
+      },
+      "explanation": {
+        "en": "The Moon goes around the Earth, and the Earth goes around the Sun.",
+        "he": "הירח מקיף את כדור הארץ, וכדור הארץ מקיף את השמש."
+      }
+    },
+    {
+      "category": "universe",
+      "type": "object",
+      "difficulty": 3,
+      "answer": "solarsystem",
+      "options": [
+        "solarsystem",
+        "galaxy",
+        "universe",
+        "planet"
+      ],
+      "text": {
+        "en": "The Sun, 8 planets, their moons and the asteroids together are called...",
+        "he": "השמש, 8 כוכבי הלכת, הירחים שלהם והאסטרואידים יחד נקראים..."
+      },
+      "explanation": {
+        "en": "Together they make the Solar System, named after the Sun at its center.",
+        "he": "יחד הם מערכת השמש, שנקראת על שם השמש שבמרכזה."
+      }
+    },
+    {
+      "category": "universe",
+      "type": "object",
+      "difficulty": 2,
+      "answer": "sun",
+      "options": [
+        "sun",
+        "earth",
+        "moon",
+        "galaxy"
+      ],
+      "text": {
+        "en": "What is at the center of our Solar System?",
+        "he": "מה נמצא במרכז מערכת השמש שלנו?"
+      },
+      "explanation": {
+        "en": "The Sun is in the center, and the planets go around it in fixed paths.",
+        "he": "השמש נמצאת במרכז, וכוכבי הלכת מקיפים אותה במסלולים קבועים."
+      }
+    },
+    {
+      "category": "technology",
+      "type": "object",
+      "difficulty": 1,
+      "answer": "telescope",
+      "options": [
+        "telescope",
+        "satellite",
+        "spacesuit",
+        "rover"
+      ],
+      "text": {
+        "en": "What do scientists use to see faraway galaxies?",
+        "he": "במה משתמשים מדענים כדי לראות גלקסיות רחוקות?"
+      },
+      "explanation": {
+        "en": "A telescope helps us see far and see clearly, things our eyes alone can't see.",
+        "he": "טלסקופ עוזר לראות רחוק ולראות ברור, דברים שהעין לבדה לא רואה."
+      }
+    },
+    {
+      "category": "technology",
+      "type": "object",
+      "difficulty": 1,
+      "answer": "satellite",
+      "options": [
+        "telescope",
+        "satellite",
+        "spacesuit",
+        "rover"
+      ],
+      "text": {
+        "en": "What helps us know tomorrow's weather from space?",
+        "he": "מה עוזר לנו לדעת מה יהיה מזג האוויר מחר, מהחלל?"
+      },
+      "explanation": {
+        "en": "Weather satellites go around the Earth and photograph clouds and storms.",
+        "he": "לווייני מזג אוויר מקיפים את כדור הארץ ומצלמים עננים וסופות."
+      }
+    },
+    {
+      "category": "technology",
+      "type": "object",
+      "difficulty": 1,
+      "answer": "spacesuit",
+      "options": [
+        "telescope",
+        "satellite",
+        "spacesuit",
+        "rover"
+      ],
+      "text": {
+        "en": "What lets an astronaut breathe and stay warm outside the spaceship?",
+        "he": "מה מאפשר לאסטרונאוט לנשום ולהישאר חם מחוץ לחללית?"
+      },
+      "explanation": {
+        "en": "A spacesuit gives air, keeps the right temperature and protects from the Sun's rays.",
+        "he": "חליפת חלל נותנת אוויר, שומרת על טמפרטורה מתאימה ומגינה מקרני השמש."
+      }
+    },
+    {
+      "category": "technology",
+      "type": "object",
+      "difficulty": 2,
+      "answer": "rover",
+      "options": [
+        "telescope",
+        "satellite",
+        "spacesuit",
+        "rover"
+      ],
+      "text": {
+        "en": "What drove on wheels and studied the rocks on Mars?",
+        "he": "מה נסע על גלגלים וחקר את הסלעים במאדים?"
+      },
+      "explanation": {
+        "en": "In 1997 the Pathfinder spacecraft landed a little robot on wheels that studied Mars rocks.",
+        "he": "ב-1997 החללית פאת'פיינדר הנחיתה רובוט קטן על גלגלים שחקר את הסלעים במאדים."
+      }
+    },
+    {
+      "category": "technology",
+      "type": "object",
+      "difficulty": 2,
+      "answer": "station",
+      "options": [
+        "station",
+        "rocket",
+        "telescope",
+        "rover"
+      ],
+      "text": {
+        "en": "Where can astronauts live and work in space for many months?",
+        "he": "איפה אסטרונאוטים יכולים לגור ולעבוד בחלל במשך חודשים?"
+      },
+      "explanation": {
+        "en": "On a space station astronauts live, sleep and do experiments for months.",
+        "he": "בתחנת חלל אסטרונאוטים גרים, ישנים ועורכים ניסויים במשך חודשים."
+      }
+    },
+    {
+      "category": "technology",
+      "type": "object",
+      "difficulty": 2,
+      "answer": "rocket",
+      "options": [
+        "rocket",
+        "telescope",
+        "satellite",
+        "station"
+      ],
+      "text": {
+        "en": "What carries astronauts and equipment from Earth into space?",
+        "he": "מה מוביל אסטרונאוטים וציוד מכדור הארץ אל החלל?"
+      },
+      "explanation": {
+        "en": "A rocket is powerful enough to escape Earth's pull and carry people and equipment into space.",
+        "he": "לחללית יש מספיק כוח כדי להשתחרר ממשיכת כדור הארץ ולהוביל אנשים וציוד לחלל."
+      }
+    },
+    {
+      "category": "technology",
+      "type": "object",
+      "difficulty": 3,
+      "answer": "satellite",
+      "options": [
+        "satellite",
+        "telescope",
+        "rover",
+        "spacesuit"
+      ],
+      "text": {
+        "en": "Which space invention also helps cars and phones find the way on Earth?",
+        "he": "איזו המצאה מהחלל עוזרת גם למכוניות ולטלפונים לנווט בכדור הארץ?"
+      },
+      "explanation": {
+        "en": "Navigation satellites send signals that tell our phones and cars where they are.",
+        "he": "לווייני ניווט שולחים אותות שמראים לטלפונים ולמכוניות איפה הם נמצאים."
+      }
+    }
+  ]
+}

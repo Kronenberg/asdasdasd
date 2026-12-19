@@ -62,6 +62,7 @@ namespace Axiom.MiniGames.EarthResources
             question.rectTransform.Anchor(new Vector2(0.5f, 1f), new Vector2(0, -160), new Vector2(1700, 70));
 
             feedback = UIKit.CreateLabel(screen, "", 32, UIKit.TextMain, TextAnchor.MiddleCenter, FontStyle.Bold);
+            UIKit.MakePill(feedback);
             feedback.rectTransform.Anchor(new Vector2(0.5f, 0f), new Vector2(0, 110), new Vector2(1750, 110));
 
             BuildCircuit();
@@ -207,6 +208,7 @@ namespace Axiom.MiniGames.EarthResources
             Tween.Delay(screen, 0.7f, () =>
             {
                 bool correct = predictedOn == item.Conducts;
+                Sfx.Play(correct ? "sfx_correct" : "sfx_wrong");
                 if (correct) score++;
 
                 if (item.Conducts)

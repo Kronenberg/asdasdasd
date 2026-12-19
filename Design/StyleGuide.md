@@ -10,7 +10,7 @@
 Вставляй этот блок **в конец** любого промпта. В начале промпта описывай только *что* на экране, а этот блок отвечает за *как*.
 
 ```
-cozy lo-fi pixel art, 16-bit indie game style, chunky crisp pixels with gentle dithering, dreamy dusk atmosphere, soft pastel palette of deep indigo night sky, lavender and periwinkle clouds, peach-pink glow near the horizon and warm golden accents, twinkling 4-point pixel sparkles, a pixel spiral galaxy and a shooting star in the sky, all objects with a thin dark indigo pixel outline and a soft top-left highlight, UI made of rounded pixel panels in cream and pastel colors with a dark indigo pixel border and a slightly darker bottom edge, chunky rounded pixel font in cream with a dark indigo outline, calm, sweet, magical, very readable, kids game for ages 7-9
+cozy lo-fi pixel art, 16-bit indie game style, chunky crisp pixels with gentle dithering, dreamy dusk atmosphere, soft pastel palette of deep indigo night sky, lavender and periwinkle clouds, peach-pink glow near the horizon and warm golden accents, twinkling 4-point pixel sparkles, a pixel spiral galaxy and a shooting star in the sky, all objects with a thin dark indigo pixel outline and a soft top-left highlight, UI made of rounded pixel panels in cream and pastel colors with a dark indigo pixel border and a slightly darker bottom edge, chunky rounded pixel font in cream with a dark indigo outline, calm, sweet, magical, very readable, kids game for ages 10-11
 ```
 
 **Короткая версия**, для моделей с лимитом длины промпта:
@@ -39,7 +39,7 @@ single game item icon, centered, plain flat white background, no text, no scener
 Для ChatGPT, Claude, Gemini: чтобы модель писала промпты или код в этом стиле. Вставляй целиком.
 
 ```
-Visual style of the game "Axiom Playground" (educational game for kids 7-9): "Cozy Dusk Pixel".
+Visual style of the game "Axiom Playground" (educational game for kids 10-11, 5th grade): "Cozy Dusk Pixel".
 
 Overall mood: calm, sweet, magical, cozy. Like a quiet evening looking at the stars. Never loud, never neon, never scary.
 

@@ -8,65 +8,93 @@ using UnityEngine.UI;
 
 namespace Axiom.MiniGames.SolarSystem
 {
-    /// <summary>Content for "Space Mission" (textbook chapter: people in space).</summary>
-    [NoAutoStaticsCleanup] // read-only content, never changes at runtime
-    public static class SpaceMissionData
+    /// <summary>
+    /// Content for "Space Mission" (textbook chapter: people in space), read from the "gear", "asteroid" and
+    /// "destinations" parts of Resources/Data/solar_system.json. Rebuilt when the language changes.
+    /// </summary>
+    [AutoStaticsCleanup] // built objects are dropped on every Play
+    public static partial class SpaceMissionData
     {
-        static Color C(float r, float g, float b) => new Color(r, g, b);
-
-        /// <summary>Things to pack. Natural = true means "needed in space".</summary>
-        public static readonly Item[] Gear =
-        {
-            new Item { Id = "oxygen", Name = "Oxygen tank", Natural = true, Pattern = Pattern.Brushed, Shape = IconShape.Tile,
-                A = C(0.55f, 0.78f, 0.98f), B = C(0.3f, 0.5f, 0.78f),
-                Fact = "There is no air in space. Astronauts carry oxygen so they can breathe!" },
-            new Item { Id = "water", Name = "Water", Natural = true, Pattern = Pattern.Waves, Shape = IconShape.Circle,
-                A = C(0.25f, 0.6f, 0.95f), B = C(0.6f, 0.85f, 1f),
-                Fact = "Astronauts need water to drink. On the space station they even clean it and use it again!" },
-            new Item { Id = "spacefood", Name = "Space food", Natural = true, Pattern = Pattern.Gloss, Shape = IconShape.Tile,
-                A = C(1f, 0.7f, 0.35f), B = C(0.85f, 0.45f, 0.15f),
-                Fact = "Space food comes in special packets, so crumbs don't float around the rocket!" },
-            new Item { Id = "spacesuit", Name = "Space suit", Natural = true, Pattern = Pattern.Fluffy, Shape = IconShape.Tile,
-                A = C(0.97f, 0.97f, 0.99f), B = C(0.75f, 0.78f, 0.85f),
-                Fact = "A space suit gives the astronaut air and protects from the burning heat and freezing cold of space." },
-
-            new Item { Id = "umbrella", Name = "Umbrella", Natural = false, Pattern = Pattern.Gloss, Shape = IconShape.Circle,
-                A = C(0.95f, 0.35f, 0.4f), B = C(0.7f, 0.15f, 0.2f),
-                Fact = "It never rains in space, so an umbrella can stay at home!" },
-            new Item { Id = "kite", Name = "Kite", Natural = false, Pattern = Pattern.Gloss, Shape = IconShape.Tile,
-                A = C(1f, 0.55f, 0.8f), B = C(0.8f, 0.3f, 0.6f),
-                Fact = "A kite needs wind to fly, and there is no air or wind in space." },
-            new Item { Id = "fishingrod", Name = "Fishing rod", Natural = false, Pattern = Pattern.Grain, Shape = IconShape.Tile,
-                A = C(0.7f, 0.5f, 0.3f), B = C(0.5f, 0.34f, 0.18f),
-                Fact = "There are no lakes and no fish in space!" },
-            new Item { Id = "flipflops", Name = "Flip-flops", Natural = false, Pattern = Pattern.Gloss, Shape = IconShape.Tile,
-                A = C(1f, 0.85f, 0.3f), B = C(0.85f, 0.6f, 0.1f),
-                Fact = "Astronauts wear strong space boots. Flip-flops would float right off their feet!" },
-        };
-
-        public static readonly Item Asteroid = new Item
-        {
-            Id = "asteroid", Name = "Asteroid", Pattern = Pattern.Pores, Shape = IconShape.Blob,
-            A = C(0.55f, 0.5f, 0.47f), B = C(0.32f, 0.29f, 0.27f),
-        };
-
         public sealed class Destination
         {
-            public string Planet;
+            public string Planet;   // planet Id
             public string Distance;
             public bool CanLand;
             public string Arrival;
         }
 
-        public static readonly Destination[] Destinations =
+        static Item[] gear;
+        static Item asteroid;
+        static Destination[] destinations;
+        static Lang builtFor;
+
+        /// <summary>Things to pack. Natural = true means "needed in space".</summary>
+        public static Item[] Gear
         {
-            new Destination { Planet = "Mars", Distance = "Close", CanLand = true,
-                Arrival = "You landed on Mars, the Red Planet!\nMars has the tallest volcano in the Solar System.\nA day on Mars is almost as long as a day on Earth." },
-            new Destination { Planet = "Jupiter", Distance = "Far", CanLand = false,
-                Arrival = "You can't land on Jupiter: it's a giant ball of gas with no ground!\nYour rocket is flying around it instead.\nJupiter is so big that all the other planets could fit inside it." },
-            new Destination { Planet = "Saturn", Distance = "Very far", CanLand = false,
-                Arrival = "Saturn is made of gas too, so your rocket is flying around it.\nSaturn is so light that it could float\nin a giant bathtub of water!" },
-        };
+            get
+            {
+                Build();
+                return gear;
+            }
+        }
+
+        public static Item Asteroid
+        {
+            get
+            {
+                Build();
+                return asteroid;
+            }
+        }
+
+        public static Destination[] Destinations
+        {
+            get
+            {
+                Build();
+                return destinations;
+            }
+        }
+
+        static void Build()
+        {
+            if (gear != null && builtFor == Loc.Current) return;
+            builtFor = Loc.Current;
+            var f = SolarSystemData.File;
+
+            var g = f.gear ?? new SolarSystemData.ItemJson[0];
+            gear = new Item[g.Length];
+            for (int i = 0; i < g.Length; i++) gear[i] = ToItem(g[i]);
+            asteroid = f.asteroid != null ? ToItem(f.asteroid) : new Item { Id = "asteroid", Name = "Asteroid" };
+
+            var d = f.destinations ?? new SolarSystemData.DestinationJson[0];
+            destinations = new Destination[d.Length];
+            for (int i = 0; i < d.Length; i++)
+                destinations[i] = new Destination
+                {
+                    Planet = d[i].planet,
+                    CanLand = d[i].canLand,
+                    Distance = d[i].distance?.Get() ?? "",
+                    Arrival = d[i].arrival?.Get() ?? "",
+                };
+        }
+
+        static Item ToItem(SolarSystemData.ItemJson j)
+        {
+            Enum.TryParse(j.pattern, out Pattern pattern);
+            Enum.TryParse(j.shape, out IconShape shape);
+            return new Item
+            {
+                Id = j.id,
+                Name = j.name?.Get() ?? j.id,
+                Fact = j.fact?.Get() ?? "",
+                Natural = j.needed,
+                Pattern = pattern,
+                Shape = shape,
+                A = Loc.Hex(j.colorA),
+                B = Loc.Hex(j.colorB),
+            };
+        }
     }
 
     /// <summary>
@@ -109,14 +137,15 @@ namespace Axiom.MiniGames.SolarSystem
             packMistakes = 0;
             overBackpack = false;
 
-            status = UIKit.CreateHeader(screen, "Space Mission", back);
-            status.text = "Step 1 / 3";
+            status = UIKit.CreateHeader(screen, Loc.T("solar.mission.title"), back);
+            status.text = Loc.T("mission.step", 1);
 
-            var instruction = UIKit.CreateLabel(screen, "Get the astronaut ready! Drag what we need in space into the backpack.",
+            var instruction = UIKit.CreateLabel(screen, Loc.T("mission.packInstruction"),
                 34, UIKit.TextDim);
             instruction.rectTransform.Anchor(new Vector2(0.5f, 1f), new Vector2(0, -150), new Vector2(1700, 60));
 
             feedback = UIKit.CreateLabel(screen, "", 32, UIKit.TextMain, TextAnchor.MiddleCenter, FontStyle.Bold);
+            UIKit.MakePill(feedback);
             feedback.rectTransform.Anchor(new Vector2(0.5f, 1f), new Vector2(0, -225), new Vector2(1750, 90));
 
             board = UIKit.CreateRect("Board", screen).Stretch();
@@ -126,7 +155,7 @@ namespace Axiom.MiniGames.SolarSystem
             bp.rectTransform.At(backpackPos, backpackSize);
             backpack = bp.rectTransform;
             Tween.MoveFrom(backpack, new Vector2(700, 0), 0.6f, 0.2f);
-            var title = UIKit.CreateLabel(backpack, "Space backpack", 40, UIKit.TextMain, TextAnchor.MiddleCenter, FontStyle.Bold);
+            var title = UIKit.CreateLabel(backpack, Loc.T("mission.backpack"), 40, UIKit.TextMain, TextAnchor.MiddleCenter, FontStyle.Bold);
             title.rectTransform.At(new Vector2(0, 245), new Vector2(480, 60));
             for (int i = 0; i < NeededCount; i++)
             {
@@ -198,9 +227,10 @@ namespace Axiom.MiniGames.SolarSystem
                     Tween.Pop(card.Root, 1.15f, 0.35f);
                     var p = Fx.PosOf(card.Root);
                     Fx.Sparkles(p, UIKit.Accent, 20, 450f);
+                    Sfx.Play("sfx_pack");
                     Fx.Shockwave(p, UIKit.Good, 300f);
                 });
-                SetFeedback("Yes! " + item.Fact, UIKit.Good);
+                SetFeedback(Loc.T("mission.packYes", item.Fact), UIKit.Good);
                 if (packed == NeededCount)
                 {
                     Tween.Delay(screen, 0.6f, () =>
@@ -214,10 +244,11 @@ namespace Axiom.MiniGames.SolarSystem
             else
             {
                 packMistakes++;
+                Sfx.Wrong();
                 Fx.Puff(Fx.PosOf(drag.Rect), UIKit.Bad);
                 Tween.MoveArc(drag.Rect, home, 220f, 0.6f);
                 Tween.Shake(backpack);
-                SetFeedback("Leave it on Earth! " + item.Fact, UIKit.Bad);
+                SetFeedback(Loc.T("mission.packNo", item.Fact), UIKit.Bad);
             }
         }
 
@@ -233,10 +264,10 @@ namespace Axiom.MiniGames.SolarSystem
         void ChooseDestination()
         {
             screen = hub.NewScreen("SpaceMissionChoose");
-            status = UIKit.CreateHeader(screen, "Space Mission", back);
-            status.text = "Step 2 / 3";
+            status = UIKit.CreateHeader(screen, Loc.T("solar.mission.title"), back);
+            status.text = Loc.T("mission.step", 2);
 
-            var q = UIKit.CreateLabel(screen, "Where will your rocket fly?", 54, UIKit.Accent, TextAnchor.MiddleCenter, FontStyle.Bold);
+            var q = UIKit.CreateLabel(screen, Loc.T("mission.where"), 54, UIKit.Accent, TextAnchor.MiddleCenter, FontStyle.Bold);
             q.rectTransform.Anchor(new Vector2(0.5f, 1f), new Vector2(0, -190), new Vector2(1600, 80));
             Tween.ScaleFromTo(q.transform, 0.5f, 1f, 0.5f, 0.15f);
 
@@ -258,6 +289,7 @@ namespace Axiom.MiniGames.SolarSystem
                 {
                     destination = d;
                     targetPlanet = p;
+                    Sfx.Sparkle();
                     Fx.Shockwave(Fx.PosOf(view.Root), UIKit.Accent, 420f);
                     Fx.Sparkles(Fx.PosOf(view.Root), UIKit.Accent, 24, 500f);
                     Tween.Pop(view.Root, 1.2f, 0.4f);
@@ -272,26 +304,29 @@ namespace Axiom.MiniGames.SolarSystem
         {
             screen = hub.NewScreen("SpaceFlight", true);
             hub.SetScenery(false); // deep space: no landscape while flying
-            status = UIKit.CreateHeader(screen, "Space Mission", back);
-            status.text = "Step 3 / 3";
+            status = UIKit.CreateHeader(screen, Loc.T("solar.mission.title"), back);
+            status.text = Loc.T("mission.step", 3);
 
             flight = screen.gameObject.AddComponent<SpaceFlight>();
             flight.Build(screen, targetPlanet);
             flight.Finished = Arrive;
 
-            string[] count = { "3", "2", "1", "Liftoff!" };
+            string[] count = { "3", "2", "1", Loc.T("mission.liftoff") };
             for (int i = 0; i < count.Length; i++)
             {
                 string text = count[i];
                 bool last = i == count.Length - 1;
                 Tween.Delay(screen, 0.6f + i * 0.75f, () =>
                 {
+                    if (!last) Sfx.Play("sfx_click", 1f, 0f);
                     var l = UIKit.CreateLabel(screen, text, last ? 120 : 160, UIKit.Accent, TextAnchor.MiddleCenter, FontStyle.Bold);
                     l.rectTransform.At(new Vector2(0, 60), new Vector2(1000, 220));
                     Tween.ScaleFromTo(l.transform, 2f, 1f, 0.35f, 0f, false);
                     Tween.Delay(l, 0.6f, () => UnityEngine.Object.Destroy(l.gameObject));
                     if (last)
                     {
+                        Sfx.Play("sfx_launch");
+                        Sfx.StartLoop("sfx_engine", flight.gameObject, 0.7f);
                         Fx.Shockwave(Fx.PosOf(flight.Rocket), UIKit.Accent, 500f);
                         flight.Begin();
                     }
@@ -303,6 +338,8 @@ namespace Axiom.MiniGames.SolarSystem
 
         void Arrive(PlanetView planet, int bumps, int stars)
         {
+            Sfx.StopLoop();
+            Sfx.PlayLater(screen, 1.1f, "sfx_arrive");
             var rocket = flight.Rocket;
             var planetPos = planet.Root.anchoredPosition;
             float radius = planet.Root.sizeDelta.y * 0.5f;
@@ -357,7 +394,7 @@ namespace Axiom.MiniGames.SolarSystem
             panel.rectTransform.At(new Vector2(-470, -30), new Vector2(820, 560));
             Tween.MoveFrom(panel.rectTransform, new Vector2(-900, 0), 0.6f);
 
-            var t = UIKit.CreateLabel(panel.transform, $"Welcome to {targetPlanet.Name}!", 52, UIKit.Accent,
+            var t = UIKit.CreateLabel(panel.transform, Loc.T("mission.welcome", targetPlanet.Name), 52, UIKit.Accent,
                 TextAnchor.MiddleCenter, FontStyle.Bold);
             t.rectTransform.At(new Vector2(0, 210), new Vector2(780, 70));
             var fact = UIKit.CreateLabel(panel.transform, destination.Arrival, 32, UIKit.TextMain);
@@ -365,7 +402,7 @@ namespace Axiom.MiniGames.SolarSystem
             var extra = UIKit.CreateLabel(panel.transform, targetPlanet.Fact, 28, UIKit.TextDim);
             extra.rectTransform.At(new Vector2(0, -115), new Vector2(760, 80));
 
-            var done = UIKit.CreateButton(panel.transform, "Finish mission", UIKit.Good, () => Finish(bumps, stars), 40);
+            var done = UIKit.CreateButton(panel.transform, Loc.T("mission.finish"), UIKit.Good, () => Finish(bumps, stars), 40);
             ((RectTransform)done.transform).At(new Vector2(0, -210), new Vector2(420, 100));
             Tween.ScaleFromTo(done.transform, 0f, 1f, 0.45f, 0.5f);
         }
@@ -373,9 +410,8 @@ namespace Axiom.MiniGames.SolarSystem
         void Finish(int bumps, int stars)
         {
             int result = SolarBoard.StarsFor(packMistakes + bumps, 2, 5);
-            UIKit.ShowResult(screen, "Mission complete!",
-                $"You flew all the way to {targetPlanet.Name}!\n" +
-                $"Stars collected: {stars}\nAsteroid bumps: {bumps}   Packing mistakes: {packMistakes}",
+            UIKit.ShowResult(screen, Loc.T("mission.resultTitle"),
+                Loc.T("mission.resultText", targetPlanet.Name, stars, bumps, packMistakes),
                 result, Start, back);
         }
     }
@@ -392,7 +428,7 @@ namespace Axiom.MiniGames.SolarSystem
         {
             public RectTransform Rt;
             public float Speed, Radius, Spin;
-            public bool IsStar, IsDeco, IsPlanet;
+            public bool IsStar, IsDeco, IsPlanet, Passed;
         }
 
         sealed class Waypoint
@@ -414,8 +450,12 @@ namespace Axiom.MiniGames.SolarSystem
         float duration, time, nextAsteroid, nextStar, targetY, invulnerable, bannerTimer;
         float beltStart = -1f, beltEnd = -1f;
         float progressLeft, progressRight;
-        bool running, arriving, beltAnnounced;
-        int bumps, stars;
+        bool running, arriving, beltAnnounced, satelliteShown;
+        int bumps, stars, combo;
+        RocketFlame engine;
+        RectTransform shield;
+        float rocketY, kick, turbo, surge, speedMul = 1f;
+        const int TurboCombo = 5;
         Vector2 lastPointer;
 
         public void Build(RectTransform root, PlanetInfo destination)
@@ -438,6 +478,21 @@ namespace Axiom.MiniGames.SolarSystem
 
             Rocket = BuildRocket(board, out flame);
             Rocket.anchoredPosition = new Vector2(RocketX, 0f);
+            engine = flame.gameObject.AddComponent<RocketFlame>();
+            engine.Init(-94f);
+
+            // turbo shield: a glowing bubble around the rocket, shown only during turbo
+            var shieldGlow = UIKit.CreateImage(Rocket, "Shield", FxArt.Glow, new Color(0.5f, 0.8f, 1f, 0.35f));
+            shieldGlow.raycastTarget = false;
+            shieldGlow.rectTransform.At(new Vector2(-10f, 0f), new Vector2(330f, 230f));
+            var ring = UIKit.CreateImage(shieldGlow.rectTransform, "Ring", FxArt.ThinRing, new Color(0.7f, 0.92f, 1f, 0.9f));
+            ring.raycastTarget = false;
+            ring.rectTransform.At(Vector2.zero, new Vector2(270f, 200f));
+            var pulse = shieldGlow.gameObject.AddComponent<Breathe>();
+            pulse.Speed = 6f;
+            pulse.ScaleAmount = 0.05f;
+            shield = shieldGlow.rectTransform;
+            shield.gameObject.SetActive(false);
             rocketGroup = Rocket.gameObject.AddComponent<CanvasGroup>();
             Tween.MoveFrom(Rocket, new Vector2(-500, 0), 0.8f, 0.2f);
 
@@ -450,7 +505,7 @@ namespace Axiom.MiniGames.SolarSystem
             {
                 float t = LeadIn + i * Segment;
                 waypoints.Add(new Waypoint { Time = t, Planet = passes[i] });
-                if (passes[i].Name == "Mars")
+                if (passes[i].Id == "Mars")
                 {
                     beltStart = t + 2.5f;
                     beltEnd = t + Segment + 0.5f;
@@ -464,6 +519,8 @@ namespace Axiom.MiniGames.SolarSystem
         public void Begin()
         {
             running = true;
+            engine.Power = 1f;
+            kick = 1f; // big burst of fire at liftoff
             nextAsteroid = 1.5f;
             nextStar = 0.8f;
         }
@@ -510,7 +567,7 @@ namespace Axiom.MiniGames.SolarSystem
         {
             banner = UIKit.CreateLabel(board, "", 42, UIKit.Accent, TextAnchor.MiddleCenter, FontStyle.Bold);
             banner.rectTransform.Anchor(new Vector2(0.5f, 1f), new Vector2(0, -170), new Vector2(1500, 70));
-            ShowBanner($"Fly to {target.Name}! Move the rocket up and down.");
+            ShowBanner(Loc.T("flight.start", target.Name));
 
             var starIcon = UIKit.CreateImage(board, "StarIcon", UIKit.Star, UIKit.Accent);
             starIcon.rectTransform.Anchor(new Vector2(1f, 1f), new Vector2(-230, -160), new Vector2(56, 56));
@@ -562,8 +619,14 @@ namespace Axiom.MiniGames.SolarSystem
             time += dt;
 
             ReadInput(dt);
+            UpdateTurbo(dt);
             MoveRocket(dt);
             UpdateMovers(dt);
+            if (!satelliteShown && time >= 3.5f && !arriving)
+            {
+                satelliteShown = true;
+                SpawnSatellite();
+            }
 
             if (!arriving)
             {
@@ -577,7 +640,7 @@ namespace Axiom.MiniGames.SolarSystem
                 if (!beltAnnounced && beltStart > 0f && time >= beltStart)
                 {
                     beltAnnounced = true;
-                    ShowBanner("The asteroid belt! It lies between Mars and Jupiter. Watch out!");
+                    ShowBanner(Loc.T("flight.belt"));
                 }
                 if (time >= duration) Arrive();
             }
@@ -625,19 +688,114 @@ namespace Axiom.MiniGames.SolarSystem
 
         void MoveRocket(float dt)
         {
-            var pos = Rocket.anchoredPosition;
-            float y = Mathf.Lerp(pos.y, targetY, 1f - Mathf.Exp(-7f * dt));
-            float tilt = Mathf.Clamp((y - pos.y) / dt * 0.04f, -20f, 20f);
-            Rocket.anchoredPosition = new Vector2(RocketX, y);
+            float prev = rocketY;
+            rocketY = Mathf.Lerp(rocketY, targetY, 1f - Mathf.Exp(-7f * dt));
+            float vy = (rocketY - prev) / dt;
+
+            // gentle floating bob and sway, plus a surge forward during turbo
+            surge = Mathf.MoveTowards(surge, turbo > 0f ? 140f : 0f, dt * 220f);
+            float bob = Mathf.Sin(time * 3.2f) * 6f;
+            float x = RocketX + surge + Mathf.Sin(time * 1.3f) * 8f;
+            float tilt = Mathf.Clamp(vy * 0.04f, -20f, 20f) + Mathf.Sin(time * 2.1f) * 1.5f;
+            Rocket.anchoredPosition = new Vector2(x, rocketY + bob);
             Rocket.localRotation = Quaternion.Euler(0, 0, tilt);
 
-            if (UnityEngine.Random.value < 0.7f) Fx.Trail(Fx.PosOf(flame), new Color(1f, 0.65f, 0.25f));
+            // the flame answers the steering
+            kick = Mathf.Max(0f, kick - dt * 0.7f);
+            engine.Thrust = Mathf.Clamp01(Mathf.Abs(vy) / 900f + kick);
+            engine.Boost = Mathf.MoveTowards(engine.Boost, turbo > 0f ? 1f : 0f, dt * 4f);
 
             if (invulnerable > 0f)
             {
                 invulnerable -= dt;
                 rocketGroup.alpha = invulnerable > 0f ? (Mathf.Repeat(invulnerable * 8f, 1f) < 0.5f ? 0.35f : 1f) : 1f;
             }
+        }
+
+        void UpdateTurbo(float dt)
+        {
+            speedMul = Mathf.MoveTowards(speedMul, turbo > 0f ? 1.8f : 1f, dt * 3f);
+            if (turbo <= 0f) return;
+            turbo -= dt;
+            if (turbo > 0f) return;
+            Tween.ScaleTo(shield, 0f, 0.25f);
+            Tween.Delay(this, 0.26f, () => { if (shield != null) shield.gameObject.SetActive(false); });
+        }
+
+        void StartTurbo()
+        {
+            turbo = 4f;
+            combo = 0;
+            invulnerable = 0f;
+            rocketGroup.alpha = 1f;
+            shield.gameObject.SetActive(true);
+            Tween.ScaleFromTo(shield, 0.2f, 1f, 0.4f);
+            ShowBanner(Loc.T("flight.turbo", TurboCombo));
+            Sfx.Play("sfx_whoosh");
+            Sfx.Play("sfx_correct", 1f, 0f);
+            var p = Fx.PosOf(Rocket);
+            Fx.Shockwave(p, new Color(0.6f, 0.85f, 1f), 520f);
+            Fx.Sparkles(p, new Color(0.7f, 0.9f, 1f), 30, 650f);
+        }
+
+        /// <summary>A short word that pops up near the rocket and floats away ("x3", "Close one!").</summary>
+        void FloatText(string text, Vector2 pos, Color color, int size = 44)
+        {
+            var l = UIKit.CreateLabel(board, text, size, color, TextAnchor.MiddleCenter, FontStyle.Bold);
+            l.raycastTarget = false;
+            l.rectTransform.At(pos, new Vector2(500, 80));
+            var g = l.gameObject.AddComponent<CanvasGroup>();
+            Tween.ScaleFromTo(l.transform, 0.4f, 1f, 0.3f);
+            Tween.Move(l.rectTransform, pos + new Vector2(0f, 90f), 0.9f);
+            Tween.Fade(g, 0f, 0.4f, 0.55f, () => Destroy(l.gameObject));
+        }
+
+        void SpawnSatellite()
+        {
+            var img = UIKit.CreateImage(back, "Satellite", SatelliteSprite(), Color.white);
+            img.raycastTarget = false;
+            img.rectTransform.At(new Vector2(1150f, UnityEngine.Random.value < 0.5f ? 330f : -300f), new Vector2(147f, 63f));
+            var light = UIKit.CreateImage(img.rectTransform, "Light", FxArt.Glow, new Color(1f, 0.35f, 0.35f, 0.9f));
+            light.raycastTarget = false;
+            light.rectTransform.At(new Vector2(0f, 38f), new Vector2(30f, 30f));
+            var blink = light.gameObject.AddComponent<Breathe>();
+            blink.Speed = 5f;
+            blink.AlphaAmount = 0.9f;
+            movers.Add(new Mover { Rt = img.rectTransform, Speed = 200f, Spin = 8f, IsPlanet = true });
+            ShowBanner(Loc.T("flight.satellite"));
+        }
+
+        internal static Sprite SatelliteSprite()
+        {
+            string[] rows =
+            {
+                "..........k..........",
+                "..........k..........",
+                "kkkkkkk..kkk..kkkkkkk",
+                "kbkbkbk.kyyyk.kbkbkbk",
+                "kkkkkkkkkyyykkkkkkkkk",
+                "kbkbkbk.kyyyk.kbkbkbk",
+                "kkkkkkk..kkk..kkkkkkk",
+                ".........kwk.........",
+                "........kwwwk........",
+            };
+            int h = rows.Length, w = rows[0].Length;
+            var px = new Color[w * h];
+            for (int y = 0; y < h; y++)
+            {
+                var row = rows[h - 1 - y];
+                for (int x = 0; x < w; x++)
+                {
+                    switch (row[x])
+                    {
+                        case 'k': px[y * w + x] = PixelArt.Ink; break;
+                        case 'b': px[y * w + x] = new Color(0.42f, 0.6f, 0.98f); break;
+                        case 'y': px[y * w + x] = new Color(1f, 0.82f, 0.4f); break;
+                        case 'w': px[y * w + x] = new Color(0.92f, 0.92f, 0.96f); break;
+                    }
+                }
+            }
+            return PixelArt.ToSprite(px, w, h);
         }
 
         void Spawn()
@@ -682,7 +840,7 @@ namespace Axiom.MiniGames.SolarSystem
                 }
 
                 var p = m.Rt.anchoredPosition;
-                p.x -= m.Speed * dt;
+                p.x -= m.Speed * speedMul * dt;
                 if (m.IsDeco)
                 {
                     if (p.x < -1000f) p = new Vector2(1000f, UnityEngine.Random.Range(-540f, 540f));
@@ -700,6 +858,19 @@ namespace Axiom.MiniGames.SolarSystem
                     continue;
                 }
 
+                // an asteroid that slipped past very close: praise the pilot
+                if (!m.IsStar && !m.IsPlanet && !m.Passed && p.x < rocketPos.x - m.Radius - RocketRadius)
+                {
+                    m.Passed = true;
+                    if (!arriving && turbo <= 0f && invulnerable <= 0f &&
+                        Mathf.Abs(p.y - rocketPos.y) < m.Radius + RocketRadius + 55f)
+                    {
+                        FloatText(Loc.T("flight.closeOne"), rocketPos + new Vector2(60f, 95f), new Color(0.7f, 0.95f, 1f), 40);
+                        Fx.Sparkles(Fx.PosOf(Rocket), new Color(0.7f, 0.95f, 1f), 10, 300f);
+                        Sfx.Sparkle();
+                    }
+                }
+
                 if (arriving || m.IsPlanet || (p - rocketPos).sqrMagnitude > (m.Radius + RocketRadius) * (m.Radius + RocketRadius)) continue;
 
                 var fxPos = Fx.PosOf(m.Rt);
@@ -707,17 +878,35 @@ namespace Axiom.MiniGames.SolarSystem
                 {
                     stars++;
                     starLabel.text = stars.ToString();
+                    Sfx.Play("sfx_star", 0.7f);
                     Tween.Pop(starLabel.transform, 1.5f, 0.3f);
                     Fx.Sparkles(fxPos, UIKit.Accent, 16, 380f);
+                    if (turbo <= 0f)
+                    {
+                        combo++;
+                        if (combo >= TurboCombo) StartTurbo();
+                        else if (combo >= 2) FloatText("x" + combo, rocketPos + new Vector2(40f, 95f), UIKit.Accent, 52);
+                    }
+                }
+                else if (turbo > 0f)
+                {
+                    // the turbo shield smashes asteroids into sparkly pebbles
+                    Sfx.Play("sfx_drop");
+                    Fx.Puff(fxPos, new Color(0.6f, 0.55f, 0.5f), 12);
+                    Fx.Sparkles(fxPos, new Color(0.7f, 0.9f, 1f), 14, 420f);
+                    FloatText(Loc.T("flight.smash"), rocketPos + new Vector2(60f, 95f), new Color(0.7f, 0.92f, 1f), 42);
                 }
                 else
                 {
                     if (invulnerable > 0f) continue;
+                    combo = 0;
+                    Tween.Shake(board, 0.3f, 12f);
                     bumps++;
                     invulnerable = 1.2f;
+                    Sfx.Play("sfx_wrong", 0.7f);
                     Fx.Puff(fxPos, new Color(0.6f, 0.55f, 0.5f), 10);
                     Fx.Shockwave(fxPos, UIKit.Bad, 260f);
-                    ShowBanner("Bump! Steer around the asteroids.");
+                    ShowBanner(Loc.T("flight.bump"));
                     banner.color = UIKit.Bad;
                 }
                 Destroy(m.Rt.gameObject);
@@ -732,12 +921,13 @@ namespace Axiom.MiniGames.SolarSystem
             var label = SolarBoard.AddNameLabel(view, 34);
             label.text = $"#{p.Order} {p.Name}";
             movers.Add(new Mover { Rt = view.Root, Speed = 260f, IsPlanet = true });
-            ShowBanner($"You're passing {p.Name}, planet number {p.Order} from the Sun!");
+            ShowBanner(Loc.T("flight.passing", p.Name, p.Order));
         }
 
         void Arrive()
         {
             arriving = true;
+            if (turbo > 0f) turbo = 0.01f; // let the turbo end before the landing
             for (int i = movers.Count - 1; i >= 0; i--)
             {
                 var m = movers[i];
@@ -749,7 +939,7 @@ namespace Axiom.MiniGames.SolarSystem
 
             var view = SolarBoard.AddPlanet(back, target, new Vector2(1400f, 0f), 2.6f);
             Tween.Move(view.Root, new Vector2(330f, 0f), 2.4f);
-            ShowBanner($"{target.Name} ahead!");
+            ShowBanner(Loc.T("flight.ahead", target.Name));
             Tween.Delay(this, 2.6f, () =>
             {
                 running = false;

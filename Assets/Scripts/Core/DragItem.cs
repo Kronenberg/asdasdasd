@@ -32,6 +32,7 @@ namespace Axiom.Core
             if (ToLocal(e.pressPosition, e, out var p)) grabOffset = Rect.anchoredPosition - p;
             if (ToLocal(e.position, e, out var now)) Rect.anchoredPosition = now + grabOffset;
             Tween.ScaleTo(Rect, 1.12f);
+            Sfx.Pick();
         }
 
         public void OnDrag(PointerEventData e)
@@ -46,6 +47,7 @@ namespace Axiom.Core
             if (!dragging) return;
             dragging = false;
             Tween.ScaleTo(Rect, 1f);
+            Sfx.Drop();
             Dropped?.Invoke(this);
         }
 

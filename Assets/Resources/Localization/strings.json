@@ -1,0 +1,319 @@
+{
+  "entries": [
+    {
+      "key": "home.title",
+      "en": "Science",
+      "he": "מדע"
+    },
+    {
+      "key": "home.subtitle",
+      "en": "Pick a game and start learning!",
+      "he": "בחרו משחק ובואו נלמד!"
+    },
+    {
+      "key": "home.comingSoon",
+      "en": "Coming soon",
+      "he": "בקרוב"
+    },
+    {
+      "key": "home.switchLanguage",
+      "en": "עברית",
+      "he": "English"
+    },
+    {
+      "key": "ui.back",
+      "en": "Back",
+      "he": "חזרה"
+    },
+    {
+      "key": "ui.playAgain",
+      "en": "Play again",
+      "he": "שחקו שוב"
+    },
+    {
+      "key": "ui.menu",
+      "en": "Menu",
+      "he": "תפריט"
+    },
+    {
+      "key": "game.solar.title",
+      "en": "Solar System",
+      "he": "מערכת השמש"
+    },
+    {
+      "key": "game.solar.subtitle",
+      "en": "Explore the planets around our Sun",
+      "he": "גלו את כוכבי הלכת סביב השמש שלנו"
+    },
+    {
+      "key": "game.earth.title",
+      "en": "Earth's Treasures",
+      "he": "אוצרות כדור הארץ"
+    },
+    {
+      "key": "game.earth.subtitle",
+      "en": "Rocks, metals, salt and more",
+      "he": "סלעים, מתכות, מלח ועוד"
+    },
+    {
+      "key": "game.numbers.title",
+      "en": "Number Fun",
+      "he": "כיף עם מספרים"
+    },
+    {
+      "key": "game.numbers.subtitle",
+      "en": "Count, add and compare",
+      "he": "סופרים, מחברים ומשווים"
+    },
+    {
+      "key": "solar.order.title",
+      "en": "Planet Order",
+      "he": "סדר כוכבי הלכת"
+    },
+    {
+      "key": "solar.order.subtitle",
+      "en": "Put the planets in order from the Sun",
+      "he": "סדרו את כוכבי הלכת לפי המרחק מהשמש"
+    },
+    {
+      "key": "solar.find.title",
+      "en": "Find the Planet",
+      "he": "מצאו את כוכב הלכת"
+    },
+    {
+      "key": "solar.find.subtitle",
+      "en": "Can you spot the right planet?",
+      "he": "תצליחו למצוא את כוכב הלכת הנכון?"
+    },
+    {
+      "key": "solar.quiz.title",
+      "en": "Space Quiz",
+      "he": "חידון חלל"
+    },
+    {
+      "key": "solar.quiz.subtitle",
+      "en": "Answer fun questions about space",
+      "he": "ענו על שאלות כיפיות על החלל"
+    },
+    {
+      "key": "solar.mission.title",
+      "en": "Space Mission",
+      "he": "משימת חלל"
+    },
+    {
+      "key": "solar.mission.subtitle",
+      "en": "Pack, launch and fly to a planet!",
+      "he": "ארזו, שגרו וטוסו לכוכב לכת!"
+    },
+    {
+      "key": "order.instruction",
+      "en": "Drag each planet to its place. Start with the one closest to the Sun!",
+      "he": "גררו כל כוכב לכת למקום שלו. התחילו מזה שהכי קרוב לשמש!"
+    },
+    {
+      "key": "order.correct",
+      "en": "Yes! {0} is planet number {1}. {2}",
+      "he": "נכון! {0}: כוכב הלכת מספר {1}. {2}"
+    },
+    {
+      "key": "order.wrongFarther",
+      "en": "Not quite! {0} is farther from the Sun. Try again!",
+      "he": "לא בדיוק! המקום של {0} רחוק יותר מהשמש. נסו שוב!"
+    },
+    {
+      "key": "order.wrongCloser",
+      "en": "Not quite! {0} is closer to the Sun. Try again!",
+      "he": "לא בדיוק! המקום של {0} קרוב יותר לשמש. נסו שוב!"
+    },
+    {
+      "key": "order.done",
+      "en": "You built the whole Solar System!",
+      "he": "בניתם את כל מערכת השמש!"
+    },
+    {
+      "key": "order.resultTitle",
+      "en": "Amazing!",
+      "he": "מדהים!"
+    },
+    {
+      "key": "order.resultText",
+      "en": "You put all 8 planets in order!\n\nA trick to remember them:\nMy Very Educated Mother Just Served Us Noodles\n(Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune)",
+      "he": "סידרתם את כל 8 כוכבי הלכת!\n\nהסדר מהשמש והלאה:\nחמה, נוגה, ארץ, מאדים,\nצדק, שבתאי, אורנוס, נפטון"
+    },
+    {
+      "key": "find.prompt",
+      "en": "Find {0}!",
+      "he": "מצאו את {0}!"
+    },
+    {
+      "key": "find.correct",
+      "en": "You found {0}! {1}",
+      "he": "מצאתם את {0}! {1}"
+    },
+    {
+      "key": "find.wrong",
+      "en": "That's {0}. Hint: {1}",
+      "he": "זה {0}. רמז: {1}"
+    },
+    {
+      "key": "find.resultTitle",
+      "en": "Great exploring!",
+      "he": "חקירה מצוינת!"
+    },
+    {
+      "key": "find.resultText",
+      "en": "You found all {0} planets!\nFound on the first try: {1} out of {0}",
+      "he": "מצאתם את כל {0} כוכבי הלכת!\nבניסיון הראשון: {1} מתוך {0}"
+    },
+    {
+      "key": "quiz.correct",
+      "en": "Correct! ",
+      "he": "נכון! "
+    },
+    {
+      "key": "quiz.wrong",
+      "en": "Oops! The answer is {0}. ",
+      "he": "אופס! התשובה היא {0}. "
+    },
+    {
+      "key": "quiz.next",
+      "en": "Next >",
+      "he": "הבא >"
+    },
+    {
+      "key": "quiz.seeResults",
+      "en": "See results",
+      "he": "לתוצאות"
+    },
+    {
+      "key": "quiz.perfect",
+      "en": "Perfect score!",
+      "he": "ציון מושלם!"
+    },
+    {
+      "key": "quiz.wellDone",
+      "en": "Well done!",
+      "he": "כל הכבוד!"
+    },
+    {
+      "key": "quiz.resultText",
+      "en": "You got {0} out of {1} questions right!\nBest streak: {2} in a row",
+      "he": "עניתם נכון על {0} מתוך {1} שאלות!\nהרצף הכי ארוך: {2} ברצף"
+    },
+    {
+      "key": "mission.step",
+      "en": "Step {0} / 3",
+      "he": "שלב {0} / 3"
+    },
+    {
+      "key": "mission.packInstruction",
+      "en": "Get the astronaut ready! Drag what we need in space into the backpack.",
+      "he": "הכינו את האסטרונאוט! גררו לתיק את מה שצריך בחלל."
+    },
+    {
+      "key": "mission.backpack",
+      "en": "Space backpack",
+      "he": "תיק החלל"
+    },
+    {
+      "key": "mission.packYes",
+      "en": "Yes! {0}",
+      "he": "נכון! {0}"
+    },
+    {
+      "key": "mission.packNo",
+      "en": "Leave it on Earth! {0}",
+      "he": "את זה משאירים בכדור הארץ! {0}"
+    },
+    {
+      "key": "mission.where",
+      "en": "Where will your rocket fly?",
+      "he": "לאן החללית שלכם תטוס?"
+    },
+    {
+      "key": "mission.liftoff",
+      "en": "Liftoff!",
+      "he": "המראה!"
+    },
+    {
+      "key": "mission.welcome",
+      "en": "Welcome to {0}!",
+      "he": "ברוכים הבאים ל{0}!"
+    },
+    {
+      "key": "mission.finish",
+      "en": "Finish mission",
+      "he": "סיום המשימה"
+    },
+    {
+      "key": "mission.resultTitle",
+      "en": "Mission complete!",
+      "he": "המשימה הושלמה!"
+    },
+    {
+      "key": "mission.resultText",
+      "en": "You flew all the way to {0}!\nStars collected: {1}\nAsteroid bumps: {2}   Packing mistakes: {3}",
+      "he": "טסתם כל הדרך ל{0}!\nכוכבים שאספתם: {1}\nהתנגשויות: {2}   טעויות באריזה: {3}"
+    },
+    {
+      "key": "flight.start",
+      "en": "Fly to {0}! Move the rocket up and down.",
+      "he": "טוסו ל{0}! הזיזו את החללית למעלה ולמטה."
+    },
+    {
+      "key": "flight.belt",
+      "en": "The asteroid belt! It lies between Mars and Jupiter. Watch out!",
+      "he": "חגורת האסטרואידים! היא נמצאת בין מאדים לצדק. היזהרו!"
+    },
+    {
+      "key": "flight.turbo",
+      "en": "TURBO! {0} stars in a row!",
+      "he": "טורבו! {0} כוכבים ברצף!"
+    },
+    {
+      "key": "flight.satellite",
+      "en": "Look, a satellite! Satellites fly around the Earth.",
+      "he": "תראו, לוויין! לוויינים מקיפים את כדור הארץ."
+    },
+    {
+      "key": "flight.closeOne",
+      "en": "Close one!",
+      "he": "היה קרוב!"
+    },
+    {
+      "key": "flight.smash",
+      "en": "Smash!",
+      "he": "ריסוק!"
+    },
+    {
+      "key": "flight.bump",
+      "en": "Bump! Steer around the asteroids.",
+      "he": "בום! עקפו את האסטרואידים."
+    },
+    {
+      "key": "flight.passing",
+      "en": "You're passing {0}, planet number {1} from the Sun!",
+      "he": "אתם עוברים ליד {0}, כוכב הלכת מספר {1} מהשמש!"
+    },
+    {
+      "key": "flight.ahead",
+      "en": "{0} ahead!",
+      "he": "{0} לפניכם!"
+    },
+    {
+      "key": "quiz.streak",
+      "en": "Streak x{0}!",
+      "he": "רצף של {0}!"
+    },
+    {
+      "key": "space.map.title",
+      "en": "Space Journey",
+      "he": "מסע בחלל"
+    },
+    {
+      "key": "map.locked",
+      "en": "Finish the previous level first",
+      "he": "קודם מסיימים את השלב הקודם"
+    }
+  ]
+}

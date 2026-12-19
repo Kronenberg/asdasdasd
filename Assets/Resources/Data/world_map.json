@@ -1,0 +1,64 @@
+{
+  "islands": [
+    {
+      "id": "space",
+      "game": "space",
+      "title": {
+        "en": "Space",
+        "he": "חלל"
+      },
+      "x": -700,
+      "y": -190,
+      "scale": 1.1,
+      "grass": "#7BC86A"
+    },
+    {
+      "id": "earth",
+      "game": "earth",
+      "title": {
+        "en": "Earth's Treasures",
+        "he": "אוצרות כדור הארץ"
+      },
+      "x": -350,
+      "y": 100,
+      "scale": 0.95,
+      "grass": "#8FBF6A"
+    },
+    {
+      "id": "tech",
+      "game": "",
+      "title": {
+        "en": "Technology",
+        "he": "טכנולוגיה"
+      },
+      "x": 0,
+      "y": -200,
+      "scale": 0.95,
+      "grass": "#7BC86A"
+    },
+    {
+      "id": "life",
+      "game": "",
+      "title": {
+        "en": "Life and Water",
+        "he": "חיים ומים"
+      },
+      "x": 350,
+      "y": 100,
+      "scale": 0.95,
+      "grass": "#6FCB7E"
+    },
+    {
+      "id": "energy",
+      "game": "",
+      "title": {
+        "en": "Energy and Light",
+        "he": "אנרגיה ואור"
+      },
+      "x": 700,
+      "y": -190,
+      "scale": 0.95,
+      "grass": "#86C46A"
+    }
+  ]
+}

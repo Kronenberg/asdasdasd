@@ -1,0 +1,348 @@
+{
+  "planets": [
+    {
+      "id": "Mercury",
+      "order": 1,
+      "size": 0.38,
+      "baseColor": "#9E9994",
+      "detailColor": "#66615C",
+      "style": "Rocky",
+      "name": {
+        "en": "Mercury",
+        "he": "כוכב חמה"
+      },
+      "fact": {
+        "en": "It's the smallest planet and the closest to the Sun.",
+        "he": "זה כוכב הלכת הקטן ביותר והקרוב ביותר לשמש."
+      },
+      "hint": {
+        "en": "It's the smallest planet, right next to the Sun.",
+        "he": "זה כוכב הלכת הקטן ביותר, ממש ליד השמש."
+      }
+    },
+    {
+      "id": "Venus",
+      "order": 2,
+      "size": 0.58,
+      "baseColor": "#F2D185",
+      "detailColor": "#D9A659",
+      "style": "Rocky",
+      "name": {
+        "en": "Venus",
+        "he": "נוגה"
+      },
+      "fact": {
+        "en": "It's the hottest planet, covered in thick clouds.",
+        "he": "זה כוכב הלכת החם ביותר, והוא מכוסה בעננים עבים."
+      },
+      "hint": {
+        "en": "It's the hottest planet, second from the Sun.",
+        "he": "זה כוכב הלכת החם ביותר, השני מהשמש."
+      }
+    },
+    {
+      "id": "Earth",
+      "order": 3,
+      "size": 0.6,
+      "baseColor": "#266BE0",
+      "detailColor": "#40A84C",
+      "style": "Earth",
+      "name": {
+        "en": "Earth",
+        "he": "כדור הארץ"
+      },
+      "fact": {
+        "en": "Our home! It's the only planet we know has life.",
+        "he": "הבית שלנו! זה כוכב הלכת היחיד שאנחנו יודעים שיש בו חיים."
+      },
+      "hint": {
+        "en": "It's our home, the blue and green planet.",
+        "he": "זה הבית שלנו, כוכב הלכת הכחול והירוק."
+      }
+    },
+    {
+      "id": "Mars",
+      "order": 4,
+      "size": 0.46,
+      "baseColor": "#D16133",
+      "detailColor": "#8F381F",
+      "style": "Rocky",
+      "name": {
+        "en": "Mars",
+        "he": "מאדים"
+      },
+      "fact": {
+        "en": "The Red Planet is covered in rusty red dust.",
+        "he": "כוכב הלכת האדום מכוסה באבק אדום כמו חלודה."
+      },
+      "hint": {
+        "en": "It's called the Red Planet.",
+        "he": "קוראים לו כוכב הלכת האדום."
+      }
+    },
+    {
+      "id": "Jupiter",
+      "order": 5,
+      "size": 1.0,
+      "baseColor": "#DEB88A",
+      "detailColor": "#A8754C",
+      "style": "Banded",
+      "name": {
+        "en": "Jupiter",
+        "he": "צדק"
+      },
+      "fact": {
+        "en": "It's the biggest planet, with a giant storm called the Great Red Spot.",
+        "he": "זה כוכב הלכת הגדול ביותר, ויש בו סערה ענקית שנקראת הכתם האדום הגדול."
+      },
+      "hint": {
+        "en": "It's the biggest planet of all.",
+        "he": "זה כוכב הלכת הגדול מכולם."
+      }
+    },
+    {
+      "id": "Saturn",
+      "order": 6,
+      "size": 0.86,
+      "baseColor": "#F0D699",
+      "detailColor": "#C7A86B",
+      "style": "Ringed",
+      "name": {
+        "en": "Saturn",
+        "he": "שבתאי"
+      },
+      "fact": {
+        "en": "It's famous for its beautiful rings made of ice and rock.",
+        "he": "הוא מפורסם בטבעות היפות שלו, שעשויות מקרח ומסלעים."
+      },
+      "hint": {
+        "en": "It has big, beautiful rings.",
+        "he": "יש לו טבעות גדולות ויפות."
+      }
+    },
+    {
+      "id": "Uranus",
+      "order": 7,
+      "size": 0.72,
+      "baseColor": "#9EE0E6",
+      "detailColor": "#75C2D1",
+      "style": "Plain",
+      "name": {
+        "en": "Uranus",
+        "he": "אורנוס"
+      },
+      "fact": {
+        "en": "It's an icy giant that spins on its side.",
+        "he": "זה ענק קרח שמסתובב על הצד."
+      },
+      "hint": {
+        "en": "It's a pale blue ice giant, 7th from the Sun.",
+        "he": "זה ענק קרח בצבע תכלת, השביעי מהשמש."
+      }
+    },
+    {
+      "id": "Neptune",
+      "order": 8,
+      "size": 0.7,
+      "baseColor": "#4270EB",
+      "detailColor": "#2947B2",
+      "style": "Plain",
+      "name": {
+        "en": "Neptune",
+        "he": "נפטון"
+      },
+      "fact": {
+        "en": "It's the farthest planet, with super-fast winds.",
+        "he": "זה כוכב הלכת הרחוק ביותר, ונושבות בו רוחות מהירות מאוד."
+      },
+      "hint": {
+        "en": "It's the farthest planet from the Sun.",
+        "he": "זה כוכב הלכת הרחוק ביותר מהשמש."
+      }
+    }
+  ],
+  "gear": [
+    {
+      "id": "oxygen",
+      "needed": true,
+      "pattern": "Brushed",
+      "shape": "Tile",
+      "colorA": "#8CC7FA",
+      "colorB": "#4C80C7",
+      "name": {
+        "en": "Oxygen tank",
+        "he": "מיכל חמצן"
+      },
+      "fact": {
+        "en": "There is no air in space. Astronauts carry oxygen so they can breathe!",
+        "he": "בחלל אין אוויר. אסטרונאוטים לוקחים איתם חמצן כדי לנשום!"
+      }
+    },
+    {
+      "id": "water",
+      "needed": true,
+      "pattern": "Waves",
+      "shape": "Circle",
+      "colorA": "#4099F2",
+      "colorB": "#99D9FF",
+      "name": {
+        "en": "Water",
+        "he": "מים"
+      },
+      "fact": {
+        "en": "Astronauts need water to drink. On the space station they even clean it and use it again!",
+        "he": "אסטרונאוטים צריכים מים לשתייה. בתחנת החלל אפילו מנקים את המים ומשתמשים בהם שוב!"
+      }
+    },
+    {
+      "id": "spacefood",
+      "needed": true,
+      "pattern": "Gloss",
+      "shape": "Tile",
+      "colorA": "#FFB259",
+      "colorB": "#D97326",
+      "name": {
+        "en": "Space food",
+        "he": "אוכל חלל"
+      },
+      "fact": {
+        "en": "Space food comes in special packets, so crumbs don't float around the rocket!",
+        "he": "אוכל חלל מגיע בשקיות מיוחדות, כדי שפירורים לא ירחפו בתוך החללית!"
+      }
+    },
+    {
+      "id": "spacesuit",
+      "needed": true,
+      "pattern": "Fluffy",
+      "shape": "Tile",
+      "colorA": "#F7F7FC",
+      "colorB": "#BFC7D9",
+      "name": {
+        "en": "Space suit",
+        "he": "חליפת חלל"
+      },
+      "fact": {
+        "en": "A space suit gives the astronaut air and protects from the burning heat and freezing cold of space.",
+        "he": "חליפת חלל נותנת לאסטרונאוט אוויר ומגינה עליו מהחום הלוהט ומהקור המקפיא של החלל."
+      }
+    },
+    {
+      "id": "umbrella",
+      "needed": false,
+      "pattern": "Gloss",
+      "shape": "Circle",
+      "colorA": "#F25966",
+      "colorB": "#B22633",
+      "name": {
+        "en": "Umbrella",
+        "he": "מטרייה"
+      },
+      "fact": {
+        "en": "It never rains in space, so an umbrella can stay at home!",
+        "he": "בחלל אף פעם לא יורד גשם, אז המטרייה יכולה להישאר בבית!"
+      }
+    },
+    {
+      "id": "kite",
+      "needed": false,
+      "pattern": "Gloss",
+      "shape": "Tile",
+      "colorA": "#FF8CCC",
+      "colorB": "#CC4C99",
+      "name": {
+        "en": "Kite",
+        "he": "עפיפון"
+      },
+      "fact": {
+        "en": "A kite needs wind to fly, and there is no air or wind in space.",
+        "he": "עפיפון צריך רוח כדי לעוף, ובחלל אין אוויר ואין רוח."
+      }
+    },
+    {
+      "id": "fishingrod",
+      "needed": false,
+      "pattern": "Grain",
+      "shape": "Tile",
+      "colorA": "#B2804C",
+      "colorB": "#80572E",
+      "name": {
+        "en": "Fishing rod",
+        "he": "חכה"
+      },
+      "fact": {
+        "en": "There are no lakes and no fish in space!",
+        "he": "בחלל אין אגמים ואין דגים!"
+      }
+    },
+    {
+      "id": "flipflops",
+      "needed": false,
+      "pattern": "Gloss",
+      "shape": "Tile",
+      "colorA": "#FFD94C",
+      "colorB": "#D9991A",
+      "name": {
+        "en": "Flip-flops",
+        "he": "כפכפים"
+      },
+      "fact": {
+        "en": "Astronauts wear strong space boots. Flip-flops would float right off their feet!",
+        "he": "אסטרונאוטים נועלים מגפי חלל חזקים. כפכפים פשוט היו מרחפים להם מהרגליים!"
+      }
+    }
+  ],
+  "asteroid": {
+    "id": "asteroid",
+    "needed": false,
+    "pattern": "Pores",
+    "shape": "Blob",
+    "colorA": "#8C8078",
+    "colorB": "#524A45",
+    "name": {
+      "en": "Asteroid",
+      "he": "אסטרואיד"
+    },
+    "fact": {
+      "en": "",
+      "he": ""
+    }
+  },
+  "destinations": [
+    {
+      "planet": "Mars",
+      "canLand": true,
+      "distance": {
+        "en": "Close",
+        "he": "קרוב"
+      },
+      "arrival": {
+        "en": "You landed on Mars, the Red Planet!\nMars has the tallest volcano in the Solar System.\nA day on Mars is almost as long as a day on Earth.",
+        "he": "נחתתם על מאדים, כוכב הלכת האדום!\nבמאדים נמצא הר הגעש הגבוה ביותר במערכת השמש.\nיום במאדים ארוך כמעט כמו יום בכדור הארץ."
+      }
+    },
+    {
+      "planet": "Jupiter",
+      "canLand": false,
+      "distance": {
+        "en": "Far",
+        "he": "רחוק"
+      },
+      "arrival": {
+        "en": "You can't land on Jupiter: it's a giant ball of gas with no ground!\nYour rocket is flying around it instead.\nJupiter is so big that all the other planets could fit inside it.",
+        "he": "אי אפשר לנחות על צדק: הוא כדור ענקי של גז בלי קרקע!\nלכן החללית שלכם מקיפה אותו.\nצדק כל כך גדול שכל שאר כוכבי הלכת יכולים להיכנס לתוכו."
+      }
+    },
+    {
+      "planet": "Saturn",
+      "canLand": false,
+      "distance": {
+        "en": "Very far",
+        "he": "רחוק מאוד"
+      },
+      "arrival": {
+        "en": "Saturn is made of gas too, so your rocket is flying around it.\nSaturn is so light that it could float\nin a giant bathtub of water!",
+        "he": "גם שבתאי עשוי מגז, אז החללית שלכם מקיפה אותו.\nשבתאי כל כך קל שהוא היה יכול לצוף\nבאמבטיה ענקית של מים!"
+      }
+    }
+  ]
+}

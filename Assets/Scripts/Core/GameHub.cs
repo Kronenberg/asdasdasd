@@ -8,7 +8,7 @@ using UnityEngine.UI;
 namespace Axiom.Core
 {
     /// <summary>
-    /// Entry point: builds the canvas, the star background and the home screen with all mini-games.
+    /// Entry point: builds the canvas, the star background and the home screen (the world map of all topics).
     /// Created automatically when any scene starts, so pressing Play is enough.
     /// </summary>
     public class GameHub : MonoBehaviour
@@ -16,6 +16,9 @@ namespace Axiom.Core
         RectTransform screens;
         RectTransform current;
         CanvasGroup landscape;
+        RectTransform modeLayer;
+        CanvasGroup modeBackground;
+        string modeBackgroundName;
         readonly List<MiniGame> games = new List<MiniGame>();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -37,15 +40,40 @@ namespace Axiom.Core
         {
             games.Add(new SolarSystemGame());
             games.Add(new Axiom.MiniGames.EarthResources.EarthGame());
-            games.Add(new ComingSoonGame("Number Fun", "Count, add and compare", new Color(0.75f, 0.35f, 0.6f)));
         }
 
         /// <summary>
         /// Starts a new full-screen container. The old screen fades out and zooms away, the new one fades in.
         /// warp = true adds a hyperspace streak effect (used when entering a game).
         /// </summary>
-        public RectTransform NewScreen(string name, bool warp = false)
+        /// <summary>Which music track (Resources/Audio/Music) plays on a screen.</summary>
+        static string MusicFor(string screen)
         {
+            switch (screen)
+            {
+                case "Home":
+                case "SolarSystemMenu":
+                case "SpaceMap":
+                case "EarthMenu":
+                    return "music_menu";
+                case "SpaceFlight":
+                    return "music_flight";
+                case "PlanetOrder":
+                case "FindPlanet":
+                case "SpaceQuiz":
+                case "SpaceMissionPack":
+                case "SpaceMissionChoose":
+                    return "music_solar";
+                default:
+                    return "music_earth";
+            }
+        }
+
+        public RectTransform NewScreen(string name, bool warp = false, string background = null)
+        {
+            SetModeBackground(background);
+            Sfx.Music(MusicFor(name));
+
             if (current != null)
             {
                 var old = current;
@@ -65,43 +93,46 @@ namespace Axiom.Core
             return current;
         }
 
+        /// <summary>
+        /// Cross-fades to a mode's own background (Resources/Backgrounds/&lt;name&gt;.png) laid over the main one.
+        /// null, or a missing file, fades back to the main background.
+        /// </summary>
+        public void SetModeBackground(string name)
+        {
+            if (modeLayer == null || name == modeBackgroundName) return;
+            modeBackgroundName = name;
+
+            if (modeBackground != null)
+            {
+                var old = modeBackground;
+                Tween.Fade(old, 0f, 0.4f, 0f, () => Destroy(old.gameObject));
+                modeBackground = null;
+            }
+
+            var sprite = string.IsNullOrEmpty(name) ? null : Scenery.LoadBackground(name);
+            if (sprite == null) return;
+
+            var img = Scenery.FullScreen(modeLayer, name, sprite);
+            modeBackground = img.gameObject.AddComponent<CanvasGroup>();
+            modeBackground.alpha = 0f;
+            Tween.Fade(modeBackground, 1f, 0.4f);
+        }
+
+        /// <summary>Home screen: the "Science" world map with one floating island per topic.</summary>
         public void ShowHome()
         {
-            var s = NewScreen("Home");
+            var s = NewScreen("Home", false, "BackgroundMap");
+            WorldMap.Build(this, s, games);
 
-            var title = UIKit.CreateLabel(s, "Axiom Playground", 96, UIKit.Accent, TextAnchor.MiddleCenter, FontStyle.Bold);
-            title.rectTransform.At(new Vector2(0, 330), new Vector2(1600, 140));
-            Tween.ScaleFromTo(title.transform, 0.5f, 1f, 0.6f, 0.1f);
-            title.gameObject.AddComponent<Bob>().Amplitude = new Vector2(0f, 8f);
-
-            var glow = UIKit.CreateImage(s, "TitleGlow", FxArt.Glow, new Color(1f, 0.7f, 0.25f, 0.25f));
-            glow.rectTransform.At(new Vector2(0, 330), new Vector2(1300, 300));
-            glow.rectTransform.SetSiblingIndex(0);
-            glow.gameObject.AddComponent<Breathe>();
-
-            var sub = UIKit.CreateLabel(s, "Pick a game and start learning!", 44, UIKit.TextDim);
-            sub.rectTransform.At(new Vector2(0, 220), new Vector2(1600, 70));
-            Tween.ScaleFromTo(sub.transform, 0f, 1f, 0.4f, 0.3f);
-
-            const float cardW = 520f, cardH = 360f, gap = 50f;
-            float startX = -(games.Count - 1) * (cardW + gap) * 0.5f;
-            for (int i = 0; i < games.Count; i++)
+            // language switch: shows the other language's name; the whole home screen is rebuilt in it
+            var lang = UIKit.CreateInkButton(s, Loc.T("home.switchLanguage"), UIKit.Lavender, () =>
             {
-                var game = games[i];
-                var card = UIKit.CreateButton(s, game.Title, game.Color, () => game.Open(this), 50);
-                var rt = (RectTransform)card.transform;
-                rt.At(new Vector2(startX + i * (cardW + gap), -60), new Vector2(cardW, cardH));
-                Tween.MoveFrom(rt, new Vector2(0, -500), 0.6f, 0.25f + i * 0.1f);
-
-                var titleText = card.GetComponentInChildren<Text>();
-                titleText.rectTransform.Anchor(new Vector2(0.5f, 0.5f), new Vector2(0, 60), new Vector2(cardW - 40, 90));
-
-                var desc = UIKit.CreateLabel(card.transform, game.IsAvailable ? game.Subtitle : "Coming soon", 32,
-                    new Color(1, 1, 1, 0.85f));
-                desc.rectTransform.At(new Vector2(0, -50), new Vector2(cardW - 60, 120));
-
-                card.interactable = game.IsAvailable;
-            }
+                Loc.Set(Loc.Current == Lang.En ? Lang.He : Lang.En);
+                ShowHome();
+            }, 36);
+            bool rtl = Loc.Rtl;
+            ((RectTransform)lang.transform).Anchor(new Vector2(rtl ? 0f : 1f, 1f), new Vector2(rtl ? 150f : -150f, -70f),
+                new Vector2(220f, 84f));
         }
 
         void BuildCanvas()
@@ -119,9 +150,15 @@ namespace Axiom.Core
             var bg = UIKit.CreateImage(canvasGo.transform, "Background", null, UIKit.Background);
             bg.rectTransform.Stretch();
             Scenery.BuildSky(bg.rectTransform);
+            // A painted background (Resources/Backgrounds/Background.png) replaces the sky and the landscape.
+            // It sits under BackFx so comets still fly over it, and fades out in deep space like the landscape.
+            var painted = Scenery.BuildPaintedScenery(bg.rectTransform);
+            modeLayer = UIKit.CreateRect("ModeBackground", bg.rectTransform).Stretch();
             var backFx = UIKit.CreateRect("BackFx", canvasGo.transform).Stretch();
 
-            var land = Scenery.BuildLandscape(UIKit.CreateRect("Scenery", canvasGo.transform).Stretch());
+            var land = painted != null
+                ? painted
+                : Scenery.BuildLandscape(UIKit.CreateRect("Scenery", canvasGo.transform).Stretch());
             landscape = land.gameObject.AddComponent<CanvasGroup>();
 
             screens = UIKit.CreateRect("Screens", canvasGo.transform).Stretch();

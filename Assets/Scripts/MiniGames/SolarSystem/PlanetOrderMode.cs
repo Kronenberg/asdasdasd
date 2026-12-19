@@ -40,20 +40,21 @@ namespace Axiom.MiniGames.SolarSystem
 
         public void Start()
         {
-            screen = hub.NewScreen("PlanetOrder", true);
+            screen = hub.NewScreen("PlanetOrder", true, "BackgroundOrder");
             items.Clear();
             placedViews.Clear();
             placed = 0;
             mistakes = 0;
             hovered = -1;
 
-            status = UIKit.CreateHeader(screen, "Planet Order", back);
+            status = UIKit.CreateHeader(screen, Loc.T("solar.order.title"), back);
 
             var instruction = UIKit.CreateLabel(screen,
-                "Drag each planet to its place. Start with the one closest to the Sun!", 36, UIKit.TextDim);
+                Loc.T("order.instruction"), 36, UIKit.TextDim);
             instruction.rectTransform.Anchor(new Vector2(0.5f, 1f), new Vector2(0, -150), new Vector2(1500, 60));
 
             feedback = UIKit.CreateLabel(screen, "", 34, UIKit.TextMain, TextAnchor.MiddleCenter, FontStyle.Bold);
+            UIKit.MakePill(feedback);
             feedback.rectTransform.Anchor(new Vector2(0.5f, 1f), new Vector2(0, -215), new Vector2(1600, 60));
 
             board = UIKit.CreateRect("Board", screen).Stretch();
@@ -119,6 +120,23 @@ namespace Axiom.MiniGames.SolarSystem
             SetHovered(NearestFreeSlot(item.Rect.anchoredPosition));
         }
 
+        /// <summary>Soft radial glow behind a placed planet (gradient, not a ring), gently breathing.</summary>
+        void AddPlanetGlow(RectTransform slot, Color tint)
+        {
+            var glow = UIKit.CreateImage(slot.parent, "PlanetGlow", FxArt.Glow, new Color(tint.r, tint.g, tint.b, 0.6f));
+            glow.raycastTarget = false;
+            glow.rectTransform.At(slot.anchoredPosition, new Vector2(SolarBoard.SlotSize * 1.9f, SolarBoard.SlotSize * 1.9f));
+            glow.rectTransform.SetSiblingIndex(slot.GetSiblingIndex()); // behind the slot and the planet
+            Tween.ScaleFromTo(glow.transform, 0.3f, 1f, 0.5f);
+            Tween.Delay(glow, 0.55f, () =>
+            {
+                var b = glow.gameObject.AddComponent<Breathe>();
+                b.ScaleAmount = 0.05f;
+                b.AlphaAmount = 0.3f;
+                b.Speed = 1.2f;
+            });
+        }
+
         /// <summary>The slot under the dragged planet glows, so it is clear where it will land.</summary>
         void SetHovered(int index)
         {
@@ -160,14 +178,16 @@ namespace Axiom.MiniGames.SolarSystem
 
                 Tween.Move(item.Rect, SolarBoard.SlotPosition(target), 0.15f);
                 Tween.Pop(item.Rect, 1.3f, 0.4f);
-                slot.color = new Color(UIKit.Good.r, UIKit.Good.g, UIKit.Good.b, 0.85f);
-                Tween.ScaleFromTo(slot.transform, 1.5f, 1f, 0.4f);
+                // The empty ring fades away and a soft glow in the planet's own colour appears behind it.
+                Tween.Flash(slot, SlotHover, Color.clear, 0.35f);
+                AddPlanetGlow(slot.rectTransform, planet.Base);
 
                 var p = Fx.PosOf(slot.transform);
+                Sfx.Correct();
                 Fx.Shockwave(p, planet.Base, 280f);
                 Fx.Sparkles(p, UIKit.Accent, 22, 480f);
 
-                SetFeedback($"Yes! {planet.Name} is planet number {planet.Order}. {planet.Fact}", UIKit.Good);
+                SetFeedback(Loc.T("order.correct", planet.Name, planet.Order, planet.Fact), UIKit.Good);
                 placed++;
                 UpdateStatus();
                 if (placed == slots.Length) Tween.Delay(screen, 0.8f, Celebrate);
@@ -175,12 +195,12 @@ namespace Axiom.MiniGames.SolarSystem
             else
             {
                 mistakes++;
+                Sfx.Wrong();
                 Fx.Puff(Fx.PosOf(item.Rect), UIKit.Bad);
                 Tween.MoveArc(item.Rect, home, 220f, 0.6f);
                 Tween.Shake(slot.rectTransform);
                 Tween.Flash(slot, UIKit.Bad, SlotIdle);
-                string where = target < correct ? "farther from" : "closer to";
-                SetFeedback($"Not quite! {planet.Name} is {where} the Sun. Try again!", UIKit.Bad);
+                SetFeedback(Loc.T(target < correct ? "order.wrongFarther" : "order.wrongCloser", planet.Name), UIKit.Bad);
             }
         }
 
@@ -200,7 +220,7 @@ namespace Axiom.MiniGames.SolarSystem
         /// <summary>Planets jump one after another from the Sun outwards, then confetti and the result screen.</summary>
         void Celebrate()
         {
-            SetFeedback("You built the whole Solar System!", UIKit.Accent);
+            SetFeedback(Loc.T("order.done"), UIKit.Accent);
             placedViews.Sort((a, b) => a.Planet.Order.CompareTo(b.Planet.Order));
             for (int i = 0; i < placedViews.Count; i++)
             {
@@ -218,9 +238,7 @@ namespace Axiom.MiniGames.SolarSystem
         void Finish()
         {
             int stars = SolarBoard.StarsFor(mistakes, 1, 4);
-            UIKit.ShowResult(screen, "Amazing!",
-                "You put all 8 planets in order!\n\nA trick to remember them:\n" +
-                "My Very Educated Mother Just Served Us Noodles\n(Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune)",
+            UIKit.ShowResult(screen, Loc.T("order.resultTitle"), Loc.T("order.resultText"),
                 stars, Start, back);
         }
     }

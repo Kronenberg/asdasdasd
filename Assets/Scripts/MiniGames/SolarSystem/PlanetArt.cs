@@ -16,10 +16,10 @@ namespace Axiom.MiniGames.SolarSystem
 
         public static Sprite Get(PlanetInfo p)
         {
-            if (cache.TryGetValue(p.Name, out var s) && s != null) return s;
-            s = Resources.Load<Sprite>("Planets/" + p.Name);
+            if (cache.TryGetValue(p.Id, out var s) && s != null) return s;
+            s = Resources.Load<Sprite>("Planets/" + p.Id);
             if (s == null) s = Generate(p);
-            cache[p.Name] = s;
+            cache[p.Id] = s;
             return s;
         }
 

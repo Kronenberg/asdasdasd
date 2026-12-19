@@ -52,6 +52,7 @@ namespace Axiom.MiniGames.EarthResources
             who.rectTransform.At(new Vector2(0, -60), new Vector2(600, 44));
 
             feedback = UIKit.CreateLabel(screen, "", 34, UIKit.TextMain, TextAnchor.MiddleCenter, FontStyle.Bold);
+            UIKit.MakePill(feedback);
             feedback.rectTransform.Anchor(new Vector2(0.5f, 0f), new Vector2(0, 60), new Vector2(1700, 90));
 
             var rocks = EarthData.Rocks;
@@ -107,6 +108,7 @@ namespace Axiom.MiniGames.EarthResources
                 solved.Add(rock);
                 card.Bg.color = new Color(0.75f, 0.95f, 0.78f);
                 Tween.Pop(card.Root, 1.2f, 0.45f);
+                Sfx.Correct();
                 Fx.Shockwave(pos, UIKit.Good, 380f);
                 Fx.Sparkles(pos, UIKit.Accent, 24, 500f);
                 SetFeedback($"Yes, I'm {rock.Name}! {rock.Fact}", UIKit.Good);
@@ -117,6 +119,7 @@ namespace Axiom.MiniGames.EarthResources
             {
                 firstTry = false;
                 Tween.Shake(card.Root, 0.4f, 22f);
+                Sfx.Wrong();
                 Fx.Puff(pos, UIKit.Bad, 6);
                 SetFeedback($"Not me! {rock.Fact}", UIKit.Bad);
             }

@@ -79,7 +79,9 @@ namespace Axiom.Core
         public void OnPointerEnter(PointerEventData e)
         {
             hovered = true;
-            if (Active) Tween.ScaleTo(transform, 1.05f, 0.12f);
+            if (!Active) return;
+            Tween.ScaleTo(transform, 1.05f, 0.12f);
+            Sfx.Hover();
         }
 
         public void OnPointerExit(PointerEventData e)
@@ -90,7 +92,9 @@ namespace Axiom.Core
 
         public void OnPointerDown(PointerEventData e)
         {
-            if (Active) Tween.ScaleTo(transform, 0.94f, 0.08f);
+            if (!Active) return;
+            Tween.ScaleTo(transform, 0.94f, 0.08f);
+            Sfx.Click();
         }
 
         public void OnPointerUp(PointerEventData e)
